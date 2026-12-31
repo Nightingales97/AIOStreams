@@ -378,6 +378,10 @@ msgstr ""
 msgid "{who} started {title}"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "#"
+msgstr ""
+
 #: src/lib/playback/sound.ts
 msgid "+{amount} ms"
 msgstr ""
@@ -611,6 +615,10 @@ msgstr ""
 
 #: src/features/playlists/playlists.tsx
 msgid "Add to this playlist"
+msgstr ""
+
+#: src/features/sports/favourite-button.tsx
+msgid "Add to your teams"
 msgstr ""
 
 #: src/features/community/browser.tsx
@@ -1519,6 +1527,10 @@ msgstr ""
 msgid "Could not load the playlists."
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "Could not load the table."
+msgstr ""
+
 #: src/features/versions/version-list.tsx
 msgid "Could not load the versions: {loadError}"
 msgstr ""
@@ -1683,6 +1695,10 @@ msgstr ""
 
 #: src/lib/i18n.ts
 msgid "Cyan"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "D"
 msgstr ""
 
 #: src/components/media/sort-picker.tsx
@@ -2277,6 +2293,10 @@ msgstr ""
 msgid "Forced, for foreign parts only"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "Form"
+msgstr ""
+
 #: src/app/settings/audio.tsx
 msgid "Formats"
 msgstr ""
@@ -2291,6 +2311,10 @@ msgstr ""
 
 #: src/lib/hosts/shell/player.ts
 msgid "Frame timings"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "From football-data.co.uk — tap a star to follow a team."
 msgstr ""
 
 #: src/lib/streams/index.ts
@@ -2317,9 +2341,17 @@ msgstr ""
 msgid "Full screen"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "GA"
+msgstr ""
+
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Game Show"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GD"
 msgstr ""
 
 #: src/lib/input/actions.ts
@@ -2332,6 +2364,10 @@ msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "Getting the torrent's details…"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GF"
 msgstr ""
 
 #: src/components/send-report.tsx
@@ -2752,6 +2788,10 @@ msgstr ""
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Kids"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "L"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -3372,6 +3412,10 @@ msgstr ""
 msgid "No subtitles were found in that file"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "No table data yet."
+msgstr ""
+
 #: src/lib/streams/index.ts
 msgid "No usenet server could be reached"
 msgstr ""
@@ -3804,10 +3848,6 @@ msgstr ""
 msgid "Other app"
 msgstr ""
 
-#: src/app/sports/page.tsx
-msgid "Other channels showing this match"
-msgstr ""
-
 #: src/features/remote/remote-sheet.tsx
 msgid "Other devices"
 msgstr ""
@@ -3842,6 +3882,10 @@ msgstr ""
 
 #: src/features/party/in-party.tsx
 msgid "Over the video"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "P"
 msgstr ""
 
 #: src/app/settings/_components/pack-list.tsx
@@ -4303,6 +4347,10 @@ msgstr ""
 msgid "Premier League · Champions League"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "Premier League table"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Presets"
 msgstr ""
@@ -4378,6 +4426,10 @@ msgstr ""
 
 #: src/app/history/page.tsx
 msgid "Profile"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Pts"
 msgstr ""
 
 #: src/app/settings/_components/shortcut-settings.tsx
@@ -4627,6 +4679,10 @@ msgstr ""
 
 #: src/app/downloads/page.tsx
 msgid "Remove from the list, keep the file"
+msgstr ""
+
+#: src/features/sports/favourite-button.tsx
+msgid "Remove from your teams"
 msgstr ""
 
 #: src/app/servers/page.tsx
@@ -5748,6 +5804,7 @@ msgid "Tab names"
 msgstr ""
 
 #: src/app/history/page.tsx
+#: src/app/sports/page.tsx
 msgid "Table"
 msgstr ""
 
@@ -5776,6 +5833,10 @@ msgstr ""
 #. An episode whose title is still to be announced
 #: src/lib/format.ts
 msgid "TBA"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Team"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -6760,6 +6821,10 @@ msgstr ""
 msgid "VPN"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "W"
+msgstr ""
+
 #: src/app/settings/starting.tsx
 msgid "Wait for the one chosen"
 msgstr ""
@@ -7138,6 +7203,10 @@ msgstr ""
 
 #: src/components/shell/new-app-notice.tsx
 msgid "Your server: <0>{server}</0>"
+msgstr ""
+
+#: src/app/sports/page.tsx
+msgid "Your teams"
 msgstr ""
 
 #: src/app/settings/cache.tsx

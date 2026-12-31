@@ -382,6 +382,10 @@ msgstr "Συνέχιση από: {who}"
 msgid "{who} started {title}"
 msgstr "Έναρξη του {title} από: {who}"
 
+#: src/features/sports/table-view.tsx
+msgid "#"
+msgstr ""
+
 #: src/lib/playback/sound.ts
 msgid "+{amount} ms"
 msgstr "+{amount} ms"
@@ -617,6 +621,10 @@ msgstr "Προσθήκη σε λίστα αναπαραγωγής"
 #: src/features/playlists/playlists.tsx
 msgid "Add to this playlist"
 msgstr "Προσθήκη σε αυτή τη λίστα"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Add to your teams"
+msgstr ""
 
 #: src/features/community/browser.tsx
 #: src/features/player/options.tsx
@@ -1528,6 +1536,10 @@ msgstr ""
 msgid "Could not load the playlists."
 msgstr "Δεν ήταν δυνατή η φόρτωση των λιστών αναπαραγωγής."
 
+#: src/features/sports/table-view.tsx
+msgid "Could not load the table."
+msgstr ""
+
 #: src/features/versions/version-list.tsx
 msgid "Could not load the versions: {loadError}"
 msgstr "Δεν ήταν δυνατή η φόρτωση των εκδόσεων: {loadError}"
@@ -1693,6 +1705,10 @@ msgstr "Προσαρμοσμένος σύνδεσμος"
 #: src/lib/i18n.ts
 msgid "Cyan"
 msgstr "Κυανό"
+
+#: src/features/sports/table-view.tsx
+msgid "D"
+msgstr ""
 
 #: src/components/media/sort-picker.tsx
 msgid "Date added"
@@ -2288,6 +2304,10 @@ msgstr "Αναγκαστικοί"
 msgid "Forced, for foreign parts only"
 msgstr "Αναγκαστικοί, μόνο για ξενόγλωσσα σημεία"
 
+#: src/features/sports/table-view.tsx
+msgid "Form"
+msgstr ""
+
 #: src/app/settings/audio.tsx
 msgid "Formats"
 msgstr "Μορφές"
@@ -2303,6 +2323,10 @@ msgstr ""
 #: src/lib/hosts/shell/player.ts
 msgid "Frame timings"
 msgstr "Χρονισμός καρέ"
+
+#: src/features/sports/table-view.tsx
+msgid "From football-data.co.uk — tap a star to follow a team."
+msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "From the cache"
@@ -2328,9 +2352,17 @@ msgstr "Πλήρεις"
 msgid "Full screen"
 msgstr "Πλήρης οθόνη"
 
+#: src/features/sports/table-view.tsx
+msgid "GA"
+msgstr ""
+
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Game Show"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GD"
 msgstr ""
 
 #: src/lib/input/actions.ts
@@ -2344,6 +2376,10 @@ msgstr "Χειρονομίες"
 #: src/lib/streams/index.ts
 msgid "Getting the torrent's details…"
 msgstr "Λήψη στοιχείων του torrent…"
+
+#: src/features/sports/table-view.tsx
+msgid "GF"
+msgstr ""
 
 #: src/components/send-report.tsx
 msgid "Give this code to whoever looks into it."
@@ -2764,6 +2800,10 @@ msgstr "Πλήκτρα, τηλεχειριστήρια και χειριστήρ
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Kids"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "L"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -3384,6 +3424,10 @@ msgstr "Δεν βρέθηκαν ρυθμίσεις."
 msgid "No subtitles were found in that file"
 msgstr "Δεν βρέθηκαν υπότιτλοι σε αυτό το αρχείο"
 
+#: src/features/sports/table-view.tsx
+msgid "No table data yet."
+msgstr ""
+
 #: src/lib/streams/index.ts
 msgid "No usenet server could be reached"
 msgstr "Δεν ήταν δυνατή η σύνδεση με κανέναν διακομιστή Usenet"
@@ -3819,10 +3863,6 @@ msgstr "Πρωτότυπη γλώσσα"
 msgid "Other app"
 msgstr "Άλλη εφαρμογή"
 
-#: src/app/sports/page.tsx
-msgid "Other channels showing this match"
-msgstr ""
-
 #: src/features/remote/remote-sheet.tsx
 msgid "Other devices"
 msgstr "Άλλες συσκευές"
@@ -3858,6 +3898,10 @@ msgstr "Έξοδος"
 #: src/features/party/in-party.tsx
 msgid "Over the video"
 msgstr "Πάνω στο βίντεο"
+
+#: src/features/sports/table-view.tsx
+msgid "P"
+msgstr ""
 
 #: src/app/settings/_components/pack-list.tsx
 msgid "Pack address"
@@ -4319,6 +4363,10 @@ msgstr "Αφίσες, εικόνες φόντου, λογότυπα και φω�
 msgid "Premier League · Champions League"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "Premier League table"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Presets"
 msgstr "Προεπιλογές"
@@ -4395,6 +4443,10 @@ msgstr "Παραγωγός"
 #: src/app/history/page.tsx
 msgid "Profile"
 msgstr "Προφίλ"
+
+#: src/features/sports/table-view.tsx
+msgid "Pts"
+msgstr ""
 
 #: src/app/settings/_components/shortcut-settings.tsx
 msgid "Puts every key back the way it came."
@@ -4647,6 +4699,10 @@ msgstr "Αφαίρεση από τη λίστα αναπαραγωγής"
 #: src/app/downloads/page.tsx
 msgid "Remove from the list, keep the file"
 msgstr "Αφαίρεση από τη λίστα, διατήρηση του αρχείου"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Remove from your teams"
+msgstr ""
 
 #: src/app/servers/page.tsx
 msgid "Remove server"
@@ -5771,6 +5827,7 @@ msgid "Tab names"
 msgstr "Ονόματα καρτελών"
 
 #: src/app/history/page.tsx
+#: src/app/sports/page.tsx
 msgid "Table"
 msgstr "Πίνακας"
 
@@ -5799,6 +5856,10 @@ msgstr "Πάτησε όταν ακούσεις μια ατάκα και όταν
 #. An episode whose title is still to be announced
 #: src/lib/format.ts
 msgid "TBA"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Team"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -6785,6 +6846,10 @@ msgstr "Πλήκτρο αύξησης έντασης"
 msgid "VPN"
 msgstr "VPN"
 
+#: src/features/sports/table-view.tsx
+msgid "W"
+msgstr ""
+
 #: src/app/settings/starting.tsx
 msgid "Wait for the one chosen"
 msgstr "Αναμονή για την επιλεγμένη έκδοση"
@@ -7164,6 +7229,10 @@ msgstr "Η βαθμολογία σου"
 
 #: src/components/shell/new-app-notice.tsx
 msgid "Your server: <0>{server}</0>"
+msgstr ""
+
+#: src/app/sports/page.tsx
+msgid "Your teams"
 msgstr ""
 
 #: src/app/settings/cache.tsx

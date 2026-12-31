@@ -378,6 +378,10 @@ msgstr "{who}: המשך הצפייה"
 msgid "{who} started {title}"
 msgstr "{who}: הפעלת {title}"
 
+#: src/features/sports/table-view.tsx
+msgid "#"
+msgstr ""
+
 #: src/lib/playback/sound.ts
 msgid "+{amount} ms"
 msgstr "+{amount} ms"
@@ -612,6 +616,10 @@ msgstr "הוספה לרשימת צפייה"
 #: src/features/playlists/playlists.tsx
 msgid "Add to this playlist"
 msgstr "הוספה לרשימת הצפייה הזאת"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Add to your teams"
+msgstr ""
 
 #: src/features/community/browser.tsx
 #: src/features/player/options.tsx
@@ -1519,6 +1527,10 @@ msgstr ""
 msgid "Could not load the playlists."
 msgstr "לא ניתן לטעון את רשימות הצפייה."
 
+#: src/features/sports/table-view.tsx
+msgid "Could not load the table."
+msgstr ""
+
 #: src/features/versions/version-list.tsx
 msgid "Could not load the versions: {loadError}"
 msgstr "לא ניתן לטעון את הגרסאות: {loadError}"
@@ -1684,6 +1696,10 @@ msgstr "קישור מותאם אישית"
 #: src/lib/i18n.ts
 msgid "Cyan"
 msgstr "ציאן"
+
+#: src/features/sports/table-view.tsx
+msgid "D"
+msgstr ""
 
 #: src/components/media/sort-picker.tsx
 msgid "Date added"
@@ -2277,6 +2293,10 @@ msgstr "לקטעים בשפה זרה"
 msgid "Forced, for foreign parts only"
 msgstr "לקטעים בשפה זרה בלבד"
 
+#: src/features/sports/table-view.tsx
+msgid "Form"
+msgstr ""
+
 #: src/app/settings/audio.tsx
 msgid "Formats"
 msgstr "פורמטים"
@@ -2292,6 +2312,10 @@ msgstr ""
 #: src/lib/hosts/shell/player.ts
 msgid "Frame timings"
 msgstr "תזמוני פריימים"
+
+#: src/features/sports/table-view.tsx
+msgid "From football-data.co.uk — tap a star to follow a team."
+msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "From the cache"
@@ -2317,9 +2341,17 @@ msgstr "מלא"
 msgid "Full screen"
 msgstr "מסך מלא"
 
+#: src/features/sports/table-view.tsx
+msgid "GA"
+msgstr ""
+
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Game Show"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GD"
 msgstr ""
 
 #: src/lib/input/actions.ts
@@ -2333,6 +2365,10 @@ msgstr "מחוות"
 #: src/lib/streams/index.ts
 msgid "Getting the torrent's details…"
 msgstr "טעינת פרטי הטורנט…"
+
+#: src/features/sports/table-view.tsx
+msgid "GF"
+msgstr ""
 
 #: src/components/send-report.tsx
 msgid "Give this code to whoever looks into it."
@@ -2752,6 +2788,10 @@ msgstr "מקשים, שלטים ובקרי משחק"
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Kids"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "L"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -3372,6 +3412,10 @@ msgstr "אין הגדרה תואמת."
 msgid "No subtitles were found in that file"
 msgstr "לא נמצאו כתוביות בקובץ הזה"
 
+#: src/features/sports/table-view.tsx
+msgid "No table data yet."
+msgstr ""
+
 #: src/lib/streams/index.ts
 msgid "No usenet server could be reached"
 msgstr "לא ניתן להתחבר לאף שרת Usenet"
@@ -3804,10 +3848,6 @@ msgstr "שפת המקור"
 msgid "Other app"
 msgstr "אפליקציה אחרת"
 
-#: src/app/sports/page.tsx
-msgid "Other channels showing this match"
-msgstr ""
-
 #: src/features/remote/remote-sheet.tsx
 msgid "Other devices"
 msgstr "מכשירים אחרים"
@@ -3843,6 +3883,10 @@ msgstr "פלט"
 #: src/features/party/in-party.tsx
 msgid "Over the video"
 msgstr "מעל הווידאו"
+
+#: src/features/sports/table-view.tsx
+msgid "P"
+msgstr ""
 
 #: src/app/settings/_components/pack-list.tsx
 msgid "Pack address"
@@ -4303,6 +4347,10 @@ msgstr "פוסטרים, תמונות רקע, לוגואים ותמונות."
 msgid "Premier League · Champions League"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "Premier League table"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Presets"
 msgstr "הגדרות מוכנות"
@@ -4379,6 +4427,10 @@ msgstr "מפיק/ה"
 #: src/app/history/page.tsx
 msgid "Profile"
 msgstr "פרופיל"
+
+#: src/features/sports/table-view.tsx
+msgid "Pts"
+msgstr ""
 
 #: src/app/settings/_components/shortcut-settings.tsx
 msgid "Puts every key back the way it came."
@@ -4628,6 +4680,10 @@ msgstr "הסרה מרשימת צפייה"
 #: src/app/downloads/page.tsx
 msgid "Remove from the list, keep the file"
 msgstr "הסרה מהרשימה ושמירת הקובץ"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Remove from your teams"
+msgstr ""
 
 #: src/app/servers/page.tsx
 msgid "Remove server"
@@ -5748,6 +5804,7 @@ msgid "Tab names"
 msgstr "שמות לשוניות"
 
 #: src/app/history/page.tsx
+#: src/app/sports/page.tsx
 msgid "Table"
 msgstr "טבלה"
 
@@ -5777,6 +5834,10 @@ msgstr "יש להקיש פעם אחת כששומעים שורה ופעם נוס�
 #: src/lib/format.ts
 msgid "TBA"
 msgstr "טרם פורסם"
+
+#: src/features/sports/table-view.tsx
+msgid "Team"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/app/settings/subtitles.tsx
@@ -6760,6 +6821,10 @@ msgstr "מקש הגברת עוצמת שמע"
 msgid "VPN"
 msgstr "VPN"
 
+#: src/features/sports/table-view.tsx
+msgid "W"
+msgstr ""
+
 #: src/app/settings/starting.tsx
 msgid "Wait for the one chosen"
 msgstr "המתנה לגרסה שנבחרה"
@@ -7139,6 +7204,10 @@ msgstr "הדירוג שלך"
 #: src/components/shell/new-app-notice.tsx
 msgid "Your server: <0>{server}</0>"
 msgstr "השרת שלך: <0>{server}</0>"
+
+#: src/app/sports/page.tsx
+msgid "Your teams"
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "Your watch history and totals."

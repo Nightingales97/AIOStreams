@@ -23,7 +23,10 @@ import {
   type FixtureTeam,
 } from '@/features/sports/fixtures';
 import { CREST_URLS } from '@/features/sports/crests';
+import { useFavourites } from '@/features/sports/favourites';
 import { SportsResultsView } from '@/features/sports/results-view';
+import { SportsTableView } from '@/features/sports/table-view';
+import { cn } from '@aiostreams/ui/core/styling';
 import stadiumPl from '@/features/sports/assets/stadium-pl.jpg';
 import stadiumUcl from '@/features/sports/assets/stadium-ucl.jpg';
 
@@ -187,7 +190,15 @@ function Crest({ team }: { team: FixtureTeam }) {
   );
 }
 
-function FixtureTile({ fixture, now }: { fixture: Fixture; now: number }) {
+function FixtureTile({
+  fixture,
+  now,
+  favourite,
+}: {
+  fixture: Fixture;
+  now: number;
+  favourite?: boolean;
+}) {
   const picker = useVersionPicker();
   const live = fixture.start <= now && now < fixture.end;
   const competition = COMPETITIONS[fixture.competition];
@@ -214,7 +225,10 @@ function FixtureTile({ fixture, now }: { fixture: Fixture; now: number }) {
         >
           <div
             data-focus-frame
-            className="relative aspect-video w-full overflow-hidden rounded-2xl bg-gray-900 ring-1 ring-white/10"
+            className={cn(
+              'relative aspect-video w-full overflow-hidden rounded-2xl bg-gray-900 ring-1',
+              favourite ? 'ring-amber-400/60' : 'ring-white/10'
+            )}
           >
         <div
           className="absolute inset-0 scale-[1.03] bg-cover bg-center"
@@ -374,7 +388,8 @@ function FixtureTile({ fixture, now }: { fixture: Fixture; now: number }) {
 }
 
 export function SportsPage({ tab }: { tab?: string }) {
-  const view = tab === 'results' ? 'results' : 'fixtures';
+  const view =
+    tab === 'results' ? 'results' : tab === 'table' ? 'table' : 'fixtures';
   return (
     <PageBody>
       <PageHeader
@@ -391,13 +406,20 @@ export function SportsPage({ tab }: { tab?: string }) {
             options={[
               { value: 'fixtures' as const, label: t`Fixtures` },
               { value: 'results' as const, label: t`Results` },
+              { value: 'table' as const, label: t`Table` },
             ]}
             value={view}
             onChange={(next) => navigate(to.sports(next), { replace: true })}
           />
         }
       />
-      {view === 'results' ? <SportsResultsView /> : <SportsFixtures />}
+      {view === 'results' ? (
+        <SportsResultsView />
+      ) : view === 'table' ? (
+        <SportsTableView />
+      ) : (
+        <SportsFixtures />
+      )}
     </PageBody>
   );
 }
@@ -418,8 +440,14 @@ function SportsFixtures() {
     () => buildFixtures(programmes.data ?? new Map(), byId),
     [programmes.data, byId]
   );
-  const live = fixtures.filter((f) => f.start <= now && now < f.end);
-  const upcoming = fixtures.filter((f) => f.start > now);
+  const favourites = useFavourites();
+  const mine = (fixture: Fixture) =>
+    (!!fixture.home.slug && favourites.includes(fixture.home.slug)) ||
+    (!!fixture.away.slug && favourites.includes(fixture.away.slug));
+  const favouriteFixtures = fixtures.filter(mine);
+  const rest = fixtures.filter((fixture) => !mine(fixture));
+  const live = rest.filter((f) => f.start <= now && now < f.end);
+  const upcoming = rest.filter((f) => f.start > now);
   const byDay = new Map<number, Fixture[]>();
   for (const fixture of upcoming) {
     const day = startOfDay(fixture.start);
@@ -428,6 +456,9 @@ function SportsFixtures() {
     byDay.set(day, list);
   }
   const sections: { title: string; fixtures: Fixture[] }[] = [
+    ...(favouriteFixtures.length
+      ? [{ title: t`Your teams`, fixtures: favouriteFixtures }]
+      : []),
     ...(live.length ? [{ title: t`On now`, fixtures: live }] : []),
     ...[...byDay.entries()]
       .sort((a, b) => a[0] - b[0])
@@ -471,6 +502,7 @@ function SportsFixtures() {
                     key={fixture.key}
                     fixture={fixture}
                     now={now}
+                    favourite={mine(fixture)}
                   />
                 ))}
               </div>

@@ -390,6 +390,10 @@ msgstr "{who} 已继续播放"
 msgid "{who} started {title}"
 msgstr "{who} 开始播放《{title}》"
 
+#: src/features/sports/table-view.tsx
+msgid "#"
+msgstr ""
+
 #: src/lib/playback/sound.ts
 msgid "+{amount} ms"
 msgstr "+{amount} 毫秒"
@@ -626,6 +630,10 @@ msgstr "添加到播放列表"
 #: src/features/playlists/playlists.tsx
 msgid "Add to this playlist"
 msgstr "添加到此播放列表"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Add to your teams"
+msgstr ""
 
 #: src/features/community/browser.tsx
 #: src/features/player/options.tsx
@@ -1554,6 +1562,10 @@ msgstr ""
 msgid "Could not load the playlists."
 msgstr "无法加载播放列表。"
 
+#: src/features/sports/table-view.tsx
+msgid "Could not load the table."
+msgstr ""
+
 #: src/features/versions/version-list.tsx
 msgid "Could not load the versions: {loadError}"
 msgstr "无法加载版本：{loadError}"
@@ -1719,6 +1731,10 @@ msgstr "自定义链接"
 #: src/lib/i18n.ts
 msgid "Cyan"
 msgstr "青色"
+
+#: src/features/sports/table-view.tsx
+msgid "D"
+msgstr ""
 
 #: src/components/media/sort-picker.tsx
 msgid "Date added"
@@ -2325,6 +2341,10 @@ msgstr ""
 msgid "Forced, for foreign parts only"
 msgstr "强制字幕，仅显示外语片段"
 
+#: src/features/sports/table-view.tsx
+msgid "Form"
+msgstr ""
+
 #: src/app/settings/audio.tsx
 msgid "Formats"
 msgstr "格式"
@@ -2340,6 +2360,10 @@ msgstr ""
 #: src/lib/hosts/shell/player.ts
 msgid "Frame timings"
 msgstr "帧时间"
+
+#: src/features/sports/table-view.tsx
+msgid "From football-data.co.uk — tap a star to follow a team."
+msgstr ""
 
 #: src/lib/streams/index.ts
 #, fuzzy
@@ -2366,9 +2390,17 @@ msgstr "完整"
 msgid "Full screen"
 msgstr "全屏"
 
+#: src/features/sports/table-view.tsx
+msgid "GA"
+msgstr ""
+
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Game Show"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GD"
 msgstr ""
 
 #: src/lib/input/actions.ts
@@ -2381,6 +2413,10 @@ msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "Getting the torrent's details…"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GF"
 msgstr ""
 
 #: src/components/send-report.tsx
@@ -2808,6 +2844,10 @@ msgstr "按键、遥控器和游戏手柄"
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Kids"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "L"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -3443,6 +3483,10 @@ msgstr "没有符合条件的内容。"
 msgid "No subtitles were found in that file"
 msgstr "该文件中未找到字幕"
 
+#: src/features/sports/table-view.tsx
+msgid "No table data yet."
+msgstr ""
+
 #: src/lib/streams/index.ts
 #, fuzzy
 msgid "No usenet server could be reached"
@@ -3886,10 +3930,6 @@ msgstr "原始语言"
 msgid "Other app"
 msgstr "其他应用"
 
-#: src/app/sports/page.tsx
-msgid "Other channels showing this match"
-msgstr ""
-
 #: src/features/remote/remote-sheet.tsx
 msgid "Other devices"
 msgstr "其他设备"
@@ -3926,6 +3966,10 @@ msgstr "输出"
 #: src/features/party/in-party.tsx
 msgid "Over the video"
 msgstr "覆盖在视频上"
+
+#: src/features/sports/table-view.tsx
+msgid "P"
+msgstr ""
 
 #: src/app/settings/_components/pack-list.tsx
 msgid "Pack address"
@@ -4402,6 +4446,10 @@ msgstr "海报、背景图、标志和照片。"
 msgid "Premier League · Champions League"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "Premier League table"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Presets"
 msgstr "预设"
@@ -4479,6 +4527,10 @@ msgstr "制片人"
 
 #: src/app/history/page.tsx
 msgid "Profile"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Pts"
 msgstr ""
 
 #: src/app/settings/_components/shortcut-settings.tsx
@@ -4736,6 +4788,10 @@ msgstr "从播放列表中移除"
 #: src/app/downloads/page.tsx
 msgid "Remove from the list, keep the file"
 msgstr "从列表中移除，但保留文件"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Remove from your teams"
+msgstr ""
 
 #: src/app/servers/page.tsx
 msgid "Remove server"
@@ -5882,6 +5938,7 @@ msgid "Tab names"
 msgstr "页面名称"
 
 #: src/app/history/page.tsx
+#: src/app/sports/page.tsx
 msgid "Table"
 msgstr "表格"
 
@@ -5910,6 +5967,10 @@ msgstr "听到某句台词时点击一次，看到对应字幕时再点击一次
 #. An episode whose title is still to be announced
 #: src/lib/format.ts
 msgid "TBA"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Team"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -6926,6 +6987,10 @@ msgstr "音量增大键"
 msgid "VPN"
 msgstr "PIN 码"
 
+#: src/features/sports/table-view.tsx
+msgid "W"
+msgstr ""
+
 #: src/app/settings/starting.tsx
 msgid "Wait for the one chosen"
 msgstr ""
@@ -7314,6 +7379,10 @@ msgstr "你的评分"
 
 #: src/components/shell/new-app-notice.tsx
 msgid "Your server: <0>{server}</0>"
+msgstr ""
+
+#: src/app/sports/page.tsx
+msgid "Your teams"
 msgstr ""
 
 #: src/app/settings/cache.tsx

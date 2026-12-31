@@ -374,6 +374,10 @@ msgstr "{who} resumed"
 msgid "{who} started {title}"
 msgstr "{who} started {title}"
 
+#: src/features/sports/table-view.tsx
+msgid "#"
+msgstr "#"
+
 #: src/lib/playback/sound.ts
 msgid "+{amount} ms"
 msgstr "+{amount} ms"
@@ -608,6 +612,10 @@ msgstr "Add to playlist"
 #: src/features/playlists/playlists.tsx
 msgid "Add to this playlist"
 msgstr "Add to this playlist"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Add to your teams"
+msgstr "Add to your teams"
 
 #: src/features/community/browser.tsx
 #: src/features/player/options.tsx
@@ -1515,6 +1523,10 @@ msgstr "Could not load the match stats."
 msgid "Could not load the playlists."
 msgstr "Could not load the playlists."
 
+#: src/features/sports/table-view.tsx
+msgid "Could not load the table."
+msgstr "Could not load the table."
+
 #: src/features/versions/version-list.tsx
 msgid "Could not load the versions: {loadError}"
 msgstr "Could not load the versions: {loadError}"
@@ -1680,6 +1692,10 @@ msgstr "Custom link"
 #: src/lib/i18n.ts
 msgid "Cyan"
 msgstr "Cyan"
+
+#: src/features/sports/table-view.tsx
+msgid "D"
+msgstr "D"
 
 #: src/components/media/sort-picker.tsx
 msgid "Date added"
@@ -2273,6 +2289,10 @@ msgstr "Forced"
 msgid "Forced, for foreign parts only"
 msgstr "Forced, for foreign parts only"
 
+#: src/features/sports/table-view.tsx
+msgid "Form"
+msgstr "Form"
+
 #: src/app/settings/audio.tsx
 msgid "Formats"
 msgstr "Formats"
@@ -2288,6 +2308,10 @@ msgstr "Fouls"
 #: src/lib/hosts/shell/player.ts
 msgid "Frame timings"
 msgstr "Frame timings"
+
+#: src/features/sports/table-view.tsx
+msgid "From football-data.co.uk — tap a star to follow a team."
+msgstr "From football-data.co.uk — tap a star to follow a team."
 
 #: src/lib/streams/index.ts
 msgid "From the cache"
@@ -2313,10 +2337,18 @@ msgstr "Full"
 msgid "Full screen"
 msgstr "Full screen"
 
+#: src/features/sports/table-view.tsx
+msgid "GA"
+msgstr "GA"
+
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Game Show"
 msgstr "Game Show"
+
+#: src/features/sports/table-view.tsx
+msgid "GD"
+msgstr "GD"
 
 #: src/lib/input/actions.ts
 msgid "General"
@@ -2329,6 +2361,10 @@ msgstr "Gestures"
 #: src/lib/streams/index.ts
 msgid "Getting the torrent's details…"
 msgstr "Getting the torrent's details…"
+
+#: src/features/sports/table-view.tsx
+msgid "GF"
+msgstr "GF"
 
 #: src/components/send-report.tsx
 msgid "Give this code to whoever looks into it."
@@ -2749,6 +2785,10 @@ msgstr "Keys, remotes and gamepads"
 msgctxt "genre"
 msgid "Kids"
 msgstr "Kids"
+
+#: src/features/sports/table-view.tsx
+msgid "L"
+msgstr "L"
 
 #: src/app/settings/_components/version-settings.tsx
 msgid "Label"
@@ -3368,6 +3408,10 @@ msgstr "No setting matches."
 msgid "No subtitles were found in that file"
 msgstr "No subtitles were found in that file"
 
+#: src/features/sports/table-view.tsx
+msgid "No table data yet."
+msgstr "No table data yet."
+
 #: src/lib/streams/index.ts
 msgid "No usenet server could be reached"
 msgstr "No usenet server could be reached"
@@ -3800,10 +3844,6 @@ msgstr "Original language"
 msgid "Other app"
 msgstr "Other app"
 
-#: src/app/sports/page.tsx
-msgid "Other channels showing this match"
-msgstr "Other channels showing this match"
-
 #: src/features/remote/remote-sheet.tsx
 msgid "Other devices"
 msgstr "Other devices"
@@ -3839,6 +3879,10 @@ msgstr "Output"
 #: src/features/party/in-party.tsx
 msgid "Over the video"
 msgstr "Over the video"
+
+#: src/features/sports/table-view.tsx
+msgid "P"
+msgstr "P"
 
 #: src/app/settings/_components/pack-list.tsx
 msgid "Pack address"
@@ -4299,6 +4343,10 @@ msgstr "Posters, backdrops, logos and photos."
 msgid "Premier League · Champions League"
 msgstr "Premier League · Champions League"
 
+#: src/features/sports/table-view.tsx
+msgid "Premier League table"
+msgstr "Premier League table"
+
 #: src/app/settings/theme.tsx
 msgid "Presets"
 msgstr "Presets"
@@ -4375,6 +4423,10 @@ msgstr "Producer"
 #: src/app/history/page.tsx
 msgid "Profile"
 msgstr "Profile"
+
+#: src/features/sports/table-view.tsx
+msgid "Pts"
+msgstr "Pts"
 
 #: src/app/settings/_components/shortcut-settings.tsx
 msgid "Puts every key back the way it came."
@@ -4624,6 +4676,10 @@ msgstr "Remove from playlist"
 #: src/app/downloads/page.tsx
 msgid "Remove from the list, keep the file"
 msgstr "Remove from the list, keep the file"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Remove from your teams"
+msgstr "Remove from your teams"
 
 #: src/app/servers/page.tsx
 msgid "Remove server"
@@ -5744,6 +5800,7 @@ msgid "Tab names"
 msgstr "Tab names"
 
 #: src/app/history/page.tsx
+#: src/app/sports/page.tsx
 msgid "Table"
 msgstr "Table"
 
@@ -5773,6 +5830,10 @@ msgstr "Tap when you hear a line and when its subtitle shows, in either order."
 #: src/lib/format.ts
 msgid "TBA"
 msgstr "TBA"
+
+#: src/features/sports/table-view.tsx
+msgid "Team"
+msgstr "Team"
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/app/settings/subtitles.tsx
@@ -6756,6 +6817,10 @@ msgstr "Volume up key"
 msgid "VPN"
 msgstr "VPN"
 
+#: src/features/sports/table-view.tsx
+msgid "W"
+msgstr "W"
+
 #: src/app/settings/starting.tsx
 msgid "Wait for the one chosen"
 msgstr "Wait for the one chosen"
@@ -7135,6 +7200,10 @@ msgstr "Your rating"
 #: src/components/shell/new-app-notice.tsx
 msgid "Your server: <0>{server}</0>"
 msgstr "Your server: <0>{server}</0>"
+
+#: src/app/sports/page.tsx
+msgid "Your teams"
+msgstr "Your teams"
 
 #: src/app/settings/cache.tsx
 msgid "Your watch history and totals."

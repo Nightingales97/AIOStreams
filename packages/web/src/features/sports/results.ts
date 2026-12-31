@@ -266,6 +266,8 @@ export interface FootballMatch {
   date: string;
   homeKey: string;
   awayKey: string;
+  homeGoals?: number;
+  awayGoals?: number;
   halfTimeHome?: number;
   halfTimeAway?: number;
   homeXg?: number;
@@ -302,6 +304,8 @@ interface FootballRow {
   d?: unknown;
   h?: unknown;
   a?: unknown;
+  hg?: unknown;
+  ag?: unknown;
   hthg?: unknown;
   htag?: unknown;
   hxg?: unknown;
@@ -327,6 +331,8 @@ export function parseFootballData(body: unknown): FootballMatch[] {
   if (!Array.isArray(rows)) return [];
   const out: FootballMatch[] = [];
   const numberFields: [keyof FootballMatch, keyof FootballRow][] = [
+    ['homeGoals', 'hg'],
+    ['awayGoals', 'ag'],
     ['halfTimeHome', 'hthg'],
     ['halfTimeAway', 'htag'],
     ['homeXg', 'hxg'],
@@ -366,18 +372,111 @@ export function parseFootballData(body: unknown): FootballMatch[] {
   return out;
 }
 
-/** The football-data.co.uk stats for a finished match, when they are out yet. */
-export async function fetchFootballMatch(
-  result: ResultEvent
-): Promise<FootballMatch | null> {
-  const code = seasonCode(result.kickoff);
+/** All matches of a published football-data.co.uk season. */
+export async function fetchFootballSeason(
+  code: string
+): Promise<FootballMatch[]> {
   const body = await cachedJson(
     `football:${code}`,
     `${FOOTBALL_DATA_RAW}/${code}.json`,
     6 * 60 * 60_000,
     (value) => value
   );
-  const matches = parseFootballData(body);
+  return parseFootballData(body);
+}
+
+export interface StandingRow {
+  slug: string;
+  name: string;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+  points: number;
+  /** The last five results, oldest first. */
+  form: ('W' | 'D' | 'L')[];
+}
+
+/** The league table worked out from the season's finished matches. */
+export function computeStandings(matches: FootballMatch[]): StandingRow[] {
+  const table = new Map<string, StandingRow>();
+  const entry = (key: string): StandingRow | null => {
+    if (key.startsWith('other:') || !TEAMS[key]) return null;
+    let row = table.get(key);
+    if (!row) {
+      row = {
+        slug: key,
+        name: TEAMS[key].name,
+        played: 0,
+        won: 0,
+        drawn: 0,
+        lost: 0,
+        goalsFor: 0,
+        goalsAgainst: 0,
+        goalDifference: 0,
+        points: 0,
+        form: [],
+      };
+      table.set(key, row);
+    }
+    return row;
+  };
+  const ordered = [...matches].sort((a, b) => a.date.localeCompare(b.date));
+  for (const match of ordered) {
+    if (match.homeGoals === undefined || match.awayGoals === undefined)
+      continue;
+    const home = entry(match.homeKey);
+    const away = entry(match.awayKey);
+    if (!home || !away) continue;
+    home.played++;
+    away.played++;
+    home.goalsFor += match.homeGoals;
+    home.goalsAgainst += match.awayGoals;
+    away.goalsFor += match.awayGoals;
+    away.goalsAgainst += match.homeGoals;
+    if (match.homeGoals > match.awayGoals) {
+      home.won++;
+      home.points += 3;
+      home.form.push('W');
+      away.lost++;
+      away.form.push('L');
+    } else if (match.homeGoals < match.awayGoals) {
+      away.won++;
+      away.points += 3;
+      away.form.push('W');
+      home.lost++;
+      home.form.push('L');
+    } else {
+      home.drawn++;
+      away.drawn++;
+      home.points++;
+      away.points++;
+      home.form.push('D');
+      away.form.push('D');
+    }
+    home.goalDifference = home.goalsFor - home.goalsAgainst;
+    away.goalDifference = away.goalsFor - away.goalsAgainst;
+  }
+  return [...table.values()]
+    .map((row) => ({ ...row, form: row.form.slice(-5) }))
+    .sort(
+      (a, b) =>
+        b.points - a.points ||
+        b.goalDifference - a.goalDifference ||
+        b.goalsFor - a.goalsFor ||
+        a.name.localeCompare(b.name)
+    );
+}
+
+/** The football-data.co.uk stats for a finished match, when they are out yet. */
+export async function fetchFootballMatch(
+  result: ResultEvent
+): Promise<FootballMatch | null> {
+  const code = seasonCode(result.kickoff);
+  const matches = await fetchFootballSeason(code);
   const day = new Date(result.kickoff).toISOString().slice(0, 10);
   return (
     matches.find(

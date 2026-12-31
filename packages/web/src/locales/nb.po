@@ -389,6 +389,10 @@ msgstr "{who} fortsatte"
 msgid "{who} started {title}"
 msgstr "{who} startet {title}"
 
+#: src/features/sports/table-view.tsx
+msgid "#"
+msgstr ""
+
 #: src/lib/playback/sound.ts
 msgid "+{amount} ms"
 msgstr "+{amount} ms"
@@ -624,6 +628,10 @@ msgstr "Legg til i spilleliste"
 #: src/features/playlists/playlists.tsx
 msgid "Add to this playlist"
 msgstr "Legg til i denne spillelisten"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Add to your teams"
+msgstr ""
 
 #: src/features/community/browser.tsx
 #: src/features/player/options.tsx
@@ -1542,6 +1550,10 @@ msgstr ""
 msgid "Could not load the playlists."
 msgstr "Kunne ikke laste spillelistene."
 
+#: src/features/sports/table-view.tsx
+msgid "Could not load the table."
+msgstr ""
+
 #: src/features/versions/version-list.tsx
 msgid "Could not load the versions: {loadError}"
 msgstr "Kunne ikke laste versjonene: {loadError}"
@@ -1707,6 +1719,10 @@ msgstr "Egen lenke"
 #: src/lib/i18n.ts
 msgid "Cyan"
 msgstr "Cyan"
+
+#: src/features/sports/table-view.tsx
+msgid "D"
+msgstr ""
 
 #: src/components/media/sort-picker.tsx
 msgid "Date added"
@@ -2304,6 +2320,10 @@ msgstr "Tvungen"
 msgid "Forced, for foreign parts only"
 msgstr "Tvungen, bare for fremmedspråklige deler"
 
+#: src/features/sports/table-view.tsx
+msgid "Form"
+msgstr ""
+
 #: src/app/settings/audio.tsx
 msgid "Formats"
 msgstr "Formater"
@@ -2319,6 +2339,10 @@ msgstr ""
 #: src/lib/hosts/shell/player.ts
 msgid "Frame timings"
 msgstr "Bildetiming"
+
+#: src/features/sports/table-view.tsx
+msgid "From football-data.co.uk — tap a star to follow a team."
+msgstr ""
 
 #: src/lib/streams/index.ts
 #, fuzzy
@@ -2345,9 +2369,17 @@ msgstr "Full"
 msgid "Full screen"
 msgstr "Fullskjerm"
 
+#: src/features/sports/table-view.tsx
+msgid "GA"
+msgstr ""
+
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Game Show"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GD"
 msgstr ""
 
 #: src/lib/input/actions.ts
@@ -2360,6 +2392,10 @@ msgstr "Bevegelser"
 
 #: src/lib/streams/index.ts
 msgid "Getting the torrent's details…"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GF"
 msgstr ""
 
 #: src/components/send-report.tsx
@@ -2782,6 +2818,10 @@ msgstr "Taster, fjernkontroller og spillkontroller"
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Kids"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "L"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -3409,6 +3449,10 @@ msgstr "Ingen innstillinger samsvarer."
 msgid "No subtitles were found in that file"
 msgstr "Fant ingen undertekster i den filen"
 
+#: src/features/sports/table-view.tsx
+msgid "No table data yet."
+msgstr ""
+
 #: src/lib/streams/index.ts
 #, fuzzy
 msgid "No usenet server could be reached"
@@ -3847,10 +3891,6 @@ msgstr "Originalspråk"
 msgid "Other app"
 msgstr "Annen app"
 
-#: src/app/sports/page.tsx
-msgid "Other channels showing this match"
-msgstr ""
-
 #: src/features/remote/remote-sheet.tsx
 msgid "Other devices"
 msgstr "Andre enheter"
@@ -3886,6 +3926,10 @@ msgstr "Utgang"
 #: src/features/party/in-party.tsx
 msgid "Over the video"
 msgstr "Over videoen"
+
+#: src/features/sports/table-view.tsx
+msgid "P"
+msgstr ""
 
 #: src/app/settings/_components/pack-list.tsx
 msgid "Pack address"
@@ -4353,6 +4397,10 @@ msgstr "Plakater, bakgrunnsbilder, logoer og bilder."
 msgid "Premier League · Champions League"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "Premier League table"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Presets"
 msgstr "Forhåndsinnstillinger"
@@ -4428,6 +4476,10 @@ msgstr "Produsent"
 
 #: src/app/history/page.tsx
 msgid "Profile"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Pts"
 msgstr ""
 
 #: src/app/settings/_components/shortcut-settings.tsx
@@ -4681,6 +4733,10 @@ msgstr "Fjern fra spillelisten"
 #: src/app/downloads/page.tsx
 msgid "Remove from the list, keep the file"
 msgstr "Fjern fra listen, behold filen"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Remove from your teams"
+msgstr ""
 
 #: src/app/servers/page.tsx
 msgid "Remove server"
@@ -5813,6 +5869,7 @@ msgid "Tab names"
 msgstr "Fanenavn"
 
 #: src/app/history/page.tsx
+#: src/app/sports/page.tsx
 msgid "Table"
 msgstr "Tabell"
 
@@ -5841,6 +5898,10 @@ msgstr "Trykk når du hører en replikk og når underteksten vises, i hvilken so
 #. An episode whose title is still to be announced
 #: src/lib/format.ts
 msgid "TBA"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Team"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -6845,6 +6906,10 @@ msgstr "Volum opp-tast"
 msgid "VPN"
 msgstr "PIN"
 
+#: src/features/sports/table-view.tsx
+msgid "W"
+msgstr ""
+
 #: src/app/settings/starting.tsx
 msgid "Wait for the one chosen"
 msgstr ""
@@ -7227,6 +7292,10 @@ msgstr "Din vurdering"
 
 #: src/components/shell/new-app-notice.tsx
 msgid "Your server: <0>{server}</0>"
+msgstr ""
+
+#: src/app/sports/page.tsx
+msgid "Your teams"
 msgstr ""
 
 #: src/app/settings/cache.tsx

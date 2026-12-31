@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  computeStandings,
   parseFootballData,
   parseResultEvent,
   parseStatRows,
@@ -114,6 +115,8 @@ describe('parseFootballData', () => {
           d: '2026-12-30',
           h: 'Ipswich',
           a: 'Chelsea',
+          hg: 0,
+          ag: 4,
           hthg: 0,
           htag: 1,
           hxg: 0.15,
@@ -139,6 +142,8 @@ describe('parseFootballData', () => {
         date: '2026-12-30',
         homeKey: 'ipswich',
         awayKey: 'chelsea',
+        homeGoals: 0,
+        awayGoals: 4,
         halfTimeHome: 0,
         halfTimeAway: 1,
         homeXg: 0.15,
@@ -171,6 +176,45 @@ describe('parseFootballData', () => {
     expect(matches.map((m) => [m.homeKey, m.awayKey])).toEqual([
       ['manutd', 'forest'],
       ['mancity', 'other:some-town'],
+    ]);
+  });
+});
+
+describe('computeStandings', () => {
+  const match = (
+    date: string,
+    homeKey: string,
+    awayKey: string,
+    homeGoals: number,
+    awayGoals: number
+  ) => ({ date, homeKey, awayKey, homeGoals, awayGoals });
+
+  it('scores, sorts and keeps a five-match form line', () => {
+    const rows = computeStandings([
+      match('2026-08-15', 'arsenal', 'chelsea', 2, 1),
+      match('2026-08-22', 'arsenal', 'liverpool', 0, 0),
+      match('2026-08-29', 'chelsea', 'liverpool', 3, 1),
+    ]);
+    expect(rows.map((r) => [r.name, r.played, r.points, r.goalDifference])).toEqual([
+      ['Arsenal', 2, 4, 1],
+      ['Chelsea', 2, 3, 1],
+      ['Liverpool', 2, 1, -2],
+    ]);
+    expect(rows[0].form).toEqual(['W', 'D']);
+    expect(rows[1].form).toEqual(['L', 'W']);
+    expect(rows[2].form).toEqual(['D', 'L']);
+    expect(rows[0]).toMatchObject({ won: 1, drawn: 1, lost: 0, goalsFor: 2, goalsAgainst: 1 });
+  });
+
+  it('skips matches without goals or with unknown clubs', () => {
+    const rows = computeStandings([
+      match('2026-08-15', 'arsenal', 'chelsea', 1, 0),
+      { date: '2026-08-16', homeKey: 'arsenal', awayKey: 'other:some-town', homeGoals: 5, awayGoals: 0 },
+      { date: '2026-08-17', homeKey: 'chelsea', awayKey: 'arsenal' },
+    ]);
+    expect(rows.map((r) => [r.slug, r.played, r.points])).toEqual([
+      ['arsenal', 1, 3],
+      ['chelsea', 1, 0],
     ]);
   });
 });

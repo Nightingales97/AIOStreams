@@ -5,6 +5,7 @@ import { Button } from '@aiostreams/ui/button';
 import { cn } from '@aiostreams/ui/core/styling';
 import { navigate, to } from '@/lib/paths';
 import { CREST_URLS } from './crests';
+import { useFavourites } from './favourites';
 import {
   fetchLatestRound,
   fetchRoundResults,
@@ -81,17 +82,25 @@ export function ResultCrest({
 }
 
 function ResultTile({ result }: { result: ResultEvent }) {
+  const favourites = useFavourites();
+  const mine = [result.home.slug, result.away.slug].some(
+    (slug) => !!slug && favourites.includes(slug)
+  );
   return (
     <button
       type="button"
       data-ui="result-tile"
+      data-favourite={mine || undefined}
       data-focus="own"
       onClick={() => navigate(to.sportsResult(result.id))}
       className="group block w-full min-w-0 text-start focus:outline-none"
     >
       <div
         data-focus-frame
-        className="rounded-2xl border border-white/10 bg-gray-900/60 p-4 transition-colors hover:bg-gray-900"
+        className={cn(
+          'rounded-2xl border border-white/10 bg-gray-900/60 p-4 transition-colors hover:bg-gray-900',
+          mine && 'border-amber-400/50 ring-1 ring-amber-400/30'
+        )}
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">

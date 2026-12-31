@@ -378,6 +378,10 @@ msgstr "{who} obnovil prehrávanie"
 msgid "{who} started {title}"
 msgstr "{who} spustil {title}"
 
+#: src/features/sports/table-view.tsx
+msgid "#"
+msgstr ""
+
 #: src/lib/playback/sound.ts
 msgid "+{amount} ms"
 msgstr "+{amount} ms"
@@ -612,6 +616,10 @@ msgstr "Pridajte do zoznamu"
 #: src/features/playlists/playlists.tsx
 msgid "Add to this playlist"
 msgstr "Pridajte do tohto zoznamu"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Add to your teams"
+msgstr ""
 
 #: src/features/community/browser.tsx
 #: src/features/player/options.tsx
@@ -1519,6 +1527,10 @@ msgstr ""
 msgid "Could not load the playlists."
 msgstr "Nepodarilo sa načítať zoznamy."
 
+#: src/features/sports/table-view.tsx
+msgid "Could not load the table."
+msgstr ""
+
 #: src/features/versions/version-list.tsx
 msgid "Could not load the versions: {loadError}"
 msgstr "Nepodarilo sa načítať verzie: {loadError}"
@@ -1684,6 +1696,10 @@ msgstr "Vlastný odkaz"
 #: src/lib/i18n.ts
 msgid "Cyan"
 msgstr "Azúrová"
+
+#: src/features/sports/table-view.tsx
+msgid "D"
+msgstr ""
 
 #: src/components/media/sort-picker.tsx
 msgid "Date added"
@@ -2277,6 +2293,10 @@ msgstr "Vynútené"
 msgid "Forced, for foreign parts only"
 msgstr "Vynútené, len pre cudzojazyčné pasáže"
 
+#: src/features/sports/table-view.tsx
+msgid "Form"
+msgstr ""
+
 #: src/app/settings/audio.tsx
 msgid "Formats"
 msgstr "Formáty"
@@ -2292,6 +2312,10 @@ msgstr ""
 #: src/lib/hosts/shell/player.ts
 msgid "Frame timings"
 msgstr "Časovanie snímok"
+
+#: src/features/sports/table-view.tsx
+msgid "From football-data.co.uk — tap a star to follow a team."
+msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "From the cache"
@@ -2317,9 +2341,17 @@ msgstr "Plné"
 msgid "Full screen"
 msgstr "Celá obrazovka"
 
+#: src/features/sports/table-view.tsx
+msgid "GA"
+msgstr ""
+
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Game Show"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GD"
 msgstr ""
 
 #: src/lib/input/actions.ts
@@ -2333,6 +2365,10 @@ msgstr "Gestá"
 #: src/lib/streams/index.ts
 msgid "Getting the torrent's details…"
 msgstr "Získavajú sa podrobnosti o torrente…"
+
+#: src/features/sports/table-view.tsx
+msgid "GF"
+msgstr ""
 
 #: src/components/send-report.tsx
 msgid "Give this code to whoever looks into it."
@@ -2752,6 +2788,10 @@ msgstr "Klávesy, diaľkové ovládače a gamepady"
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Kids"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "L"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -3372,6 +3412,10 @@ msgstr "Žiadne nastavenie nezodpovedá vyhľadávaniu."
 msgid "No subtitles were found in that file"
 msgstr "V tomto súbore sa nenašli žiadne titulky"
 
+#: src/features/sports/table-view.tsx
+msgid "No table data yet."
+msgstr ""
+
 #: src/lib/streams/index.ts
 msgid "No usenet server could be reached"
 msgstr "Nepodarilo sa pripojiť k žiadnemu usenetovému serveru"
@@ -3804,10 +3848,6 @@ msgstr "Pôvodný jazyk"
 msgid "Other app"
 msgstr "Iná aplikácia"
 
-#: src/app/sports/page.tsx
-msgid "Other channels showing this match"
-msgstr ""
-
 #: src/features/remote/remote-sheet.tsx
 msgid "Other devices"
 msgstr "Ďalšie zariadenia"
@@ -3843,6 +3883,10 @@ msgstr "Výstup"
 #: src/features/party/in-party.tsx
 msgid "Over the video"
 msgstr "Nad videom"
+
+#: src/features/sports/table-view.tsx
+msgid "P"
+msgstr ""
 
 #: src/app/settings/_components/pack-list.tsx
 msgid "Pack address"
@@ -4303,6 +4347,10 @@ msgstr "Plagáty, pozadia, logá a fotografie."
 msgid "Premier League · Champions League"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "Premier League table"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Presets"
 msgstr "Predvoľby"
@@ -4379,6 +4427,10 @@ msgstr "Produkcia"
 #: src/app/history/page.tsx
 msgid "Profile"
 msgstr "Profil"
+
+#: src/features/sports/table-view.tsx
+msgid "Pts"
+msgstr ""
 
 #: src/app/settings/_components/shortcut-settings.tsx
 msgid "Puts every key back the way it came."
@@ -4628,6 +4680,10 @@ msgstr "Odstráňte zo zoznamu"
 #: src/app/downloads/page.tsx
 msgid "Remove from the list, keep the file"
 msgstr "Odstráňte zo zoznamu, súbor ponechajte"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Remove from your teams"
+msgstr ""
 
 #: src/app/servers/page.tsx
 msgid "Remove server"
@@ -5748,6 +5804,7 @@ msgid "Tab names"
 msgstr "Názvy kariet"
 
 #: src/app/history/page.tsx
+#: src/app/sports/page.tsx
 msgid "Table"
 msgstr "Tabuľka"
 
@@ -5777,6 +5834,10 @@ msgstr "Ťuknite, keď začujete vetu a keď sa zobrazia jej titulky, v ľubovo�
 #: src/lib/format.ts
 msgid "TBA"
 msgstr "Zatiaľ neoznámené"
+
+#: src/features/sports/table-view.tsx
+msgid "Team"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/app/settings/subtitles.tsx
@@ -6760,6 +6821,10 @@ msgstr "Tlačidlo zvýšenia hlasitosti"
 msgid "VPN"
 msgstr "VPN"
 
+#: src/features/sports/table-view.tsx
+msgid "W"
+msgstr ""
+
 #: src/app/settings/starting.tsx
 msgid "Wait for the one chosen"
 msgstr "Počkajte na vybranú"
@@ -7139,6 +7204,10 @@ msgstr "Vaše hodnotenie"
 #: src/components/shell/new-app-notice.tsx
 msgid "Your server: <0>{server}</0>"
 msgstr "Váš server: <0>{server}</0>"
+
+#: src/app/sports/page.tsx
+msgid "Your teams"
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "Your watch history and totals."

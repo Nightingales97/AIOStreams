@@ -390,6 +390,10 @@ msgstr "{who} kaldığı yerden devam ettirdi"
 msgid "{who} started {title}"
 msgstr "{who}, {title} başlığını başlattı"
 
+#: src/features/sports/table-view.tsx
+msgid "#"
+msgstr ""
+
 #: src/lib/playback/sound.ts
 msgid "+{amount} ms"
 msgstr "+{amount} ms"
@@ -626,6 +630,10 @@ msgstr "Oynatma listesine ekle"
 #: src/features/playlists/playlists.tsx
 msgid "Add to this playlist"
 msgstr "Bu oynatma listesine ekle"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Add to your teams"
+msgstr ""
 
 #: src/features/community/browser.tsx
 #: src/features/player/options.tsx
@@ -1554,6 +1562,10 @@ msgstr ""
 msgid "Could not load the playlists."
 msgstr "Oynatma listeleri yüklenemedi."
 
+#: src/features/sports/table-view.tsx
+msgid "Could not load the table."
+msgstr ""
+
 #: src/features/versions/version-list.tsx
 msgid "Could not load the versions: {loadError}"
 msgstr "Sürümler yüklenemedi: {loadError}"
@@ -1719,6 +1731,10 @@ msgstr "Özel bağlantı"
 #: src/lib/i18n.ts
 msgid "Cyan"
 msgstr "Camgöbeği"
+
+#: src/features/sports/table-view.tsx
+msgid "D"
+msgstr ""
 
 #: src/components/media/sort-picker.tsx
 msgid "Date added"
@@ -2324,6 +2340,10 @@ msgstr ""
 msgid "Forced, for foreign parts only"
 msgstr "Zorunlu, yalnızca yabancı dildeki kısımlar"
 
+#: src/features/sports/table-view.tsx
+msgid "Form"
+msgstr ""
+
 #: src/app/settings/audio.tsx
 msgid "Formats"
 msgstr "Biçimler"
@@ -2339,6 +2359,10 @@ msgstr ""
 #: src/lib/hosts/shell/player.ts
 msgid "Frame timings"
 msgstr "Kare zamanlamaları"
+
+#: src/features/sports/table-view.tsx
+msgid "From football-data.co.uk — tap a star to follow a team."
+msgstr ""
 
 #: src/lib/streams/index.ts
 #, fuzzy
@@ -2365,9 +2389,17 @@ msgstr "Tam"
 msgid "Full screen"
 msgstr "Tam ekran"
 
+#: src/features/sports/table-view.tsx
+msgid "GA"
+msgstr ""
+
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Game Show"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GD"
 msgstr ""
 
 #: src/lib/input/actions.ts
@@ -2380,6 +2412,10 @@ msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "Getting the torrent's details…"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "GF"
 msgstr ""
 
 #: src/components/send-report.tsx
@@ -2807,6 +2843,10 @@ msgstr "Tuşlar, kumandalar ve oyun kolları"
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Kids"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "L"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -3442,6 +3482,10 @@ msgstr "Eşleşme yok."
 msgid "No subtitles were found in that file"
 msgstr "Bu dosyada altyazı bulunamadı"
 
+#: src/features/sports/table-view.tsx
+msgid "No table data yet."
+msgstr ""
+
 #: src/lib/streams/index.ts
 #, fuzzy
 msgid "No usenet server could be reached"
@@ -3885,10 +3929,6 @@ msgstr "Özgün dil"
 msgid "Other app"
 msgstr "Başka uygulama"
 
-#: src/app/sports/page.tsx
-msgid "Other channels showing this match"
-msgstr ""
-
 #: src/features/remote/remote-sheet.tsx
 msgid "Other devices"
 msgstr "Diğer cihazlar"
@@ -3925,6 +3965,10 @@ msgstr "Çıkış"
 #: src/features/party/in-party.tsx
 msgid "Over the video"
 msgstr "Videonun üzerinde"
+
+#: src/features/sports/table-view.tsx
+msgid "P"
+msgstr ""
 
 #: src/app/settings/_components/pack-list.tsx
 msgid "Pack address"
@@ -4401,6 +4445,10 @@ msgstr "Afişler, arka plan görselleri, logolar ve fotoğraflar."
 msgid "Premier League · Champions League"
 msgstr ""
 
+#: src/features/sports/table-view.tsx
+msgid "Premier League table"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Presets"
 msgstr "Hazır ayarlar"
@@ -4477,6 +4525,10 @@ msgstr "Yapımcı"
 
 #: src/app/history/page.tsx
 msgid "Profile"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Pts"
 msgstr ""
 
 #: src/app/settings/_components/shortcut-settings.tsx
@@ -4733,6 +4785,10 @@ msgstr "Oynatma listesinden kaldır"
 #: src/app/downloads/page.tsx
 msgid "Remove from the list, keep the file"
 msgstr "Listeden kaldır, dosyayı tut"
+
+#: src/features/sports/favourite-button.tsx
+msgid "Remove from your teams"
+msgstr ""
 
 #: src/app/servers/page.tsx
 msgid "Remove server"
@@ -5876,6 +5932,7 @@ msgid "Tab names"
 msgstr "Sekme adları"
 
 #: src/app/history/page.tsx
+#: src/app/sports/page.tsx
 msgid "Table"
 msgstr "Tablo"
 
@@ -5904,6 +5961,10 @@ msgstr "Bir repliği duyduğunda ve altyazısı göründüğünde dokun. Sıra �
 #. An episode whose title is still to be announced
 #: src/lib/format.ts
 msgid "TBA"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Team"
 msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
@@ -6919,6 +6980,10 @@ msgstr "Ses artırma tuşu"
 msgid "VPN"
 msgstr "PIN"
 
+#: src/features/sports/table-view.tsx
+msgid "W"
+msgstr ""
+
 #: src/app/settings/starting.tsx
 msgid "Wait for the one chosen"
 msgstr ""
@@ -7305,6 +7370,10 @@ msgstr "Puanın"
 
 #: src/components/shell/new-app-notice.tsx
 msgid "Your server: <0>{server}</0>"
+msgstr ""
+
+#: src/app/sports/page.tsx
+msgid "Your teams"
 msgstr ""
 
 #: src/app/settings/cache.tsx

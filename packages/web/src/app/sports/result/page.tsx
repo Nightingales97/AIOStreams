@@ -16,6 +16,7 @@ import {
   resultFullDate,
   resultTime,
 } from '@/features/sports/results-view';
+import { FavouriteStar } from '@/features/sports/favourite-button';
 
 const formatValue = (value: number) =>
   Number.isInteger(value) ? String(value) : value.toFixed(2);
@@ -152,8 +153,13 @@ export function SportsResultPage({ eventId }: { eventId: string }) {
                     team={result.home}
                     className="h-20 w-20 sm:h-24 sm:w-24"
                   />
-                  <div className="text-lg font-bold leading-tight sm:text-2xl">
-                    {result.home.name}
+                  <div className="flex items-center justify-center gap-1">
+                    <div className="text-lg font-bold leading-tight sm:text-2xl">
+                      {result.home.name}
+                    </div>
+                    {result.home.slug && (
+                      <FavouriteStar slug={result.home.slug} />
+                    )}
                   </div>
                 </div>
                 <div className="shrink-0 text-center">
@@ -171,8 +177,13 @@ export function SportsResultPage({ eventId }: { eventId: string }) {
                     team={result.away}
                     className="h-20 w-20 sm:h-24 sm:w-24"
                   />
-                  <div className="text-lg font-bold leading-tight sm:text-2xl">
-                    {result.away.name}
+                  <div className="flex items-center justify-center gap-1">
+                    <div className="text-lg font-bold leading-tight sm:text-2xl">
+                      {result.away.name}
+                    </div>
+                    {result.away.slug && (
+                      <FavouriteStar slug={result.away.slug} />
+                    )}
                   </div>
                 </div>
               </div>
