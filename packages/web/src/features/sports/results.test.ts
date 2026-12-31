@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildLiveStandings,
   computeResultStandings,
   computeStandings,
   parseFootballData,
+  parseLiveScores,
   parseResultEvent,
   parseStatRows,
   seasonCode,
+  type LiveMatch,
   type ResultEvent,
 } from './results';
 
@@ -261,5 +264,103 @@ describe('computeResultStandings', () => {
     expect(rows[0].form).toEqual(['W', 'D']);
     expect(rows[1].form).toEqual(['L', 'W']);
     expect(rows[2].form).toEqual(['L', 'D']);
+  });
+});
+
+describe('parseLiveScores', () => {
+  it('reads live matches and maps known clubs to slugs', () => {
+    const matches = parseLiveScores({
+      livescore: [
+        {
+          idEvent: '2573447',
+          idLeague: '4328',
+          strHomeTeam: 'Arsenal',
+          strAwayTeam: 'Chelsea',
+          intHomeScore: '1',
+          intAwayScore: '0',
+          strProgress: '16',
+          strStatus: '1H',
+        },
+        {
+          idEvent: '2573448',
+          idLeague: '4480',
+          strHomeTeam: 'LASK',
+          strAwayTeam: 'Fenerbahçe',
+          intHomeScore: 2,
+          intAwayScore: '2',
+          strProgress: 'HT',
+          strHomeTeamBadge: 'https://badge/lask',
+        },
+        { idLeague: '4328', strHomeTeam: 'No Score' },
+      ],
+    });
+    expect(matches).toHaveLength(2);
+    expect(matches[0]).toMatchObject({
+      leagueId: '4328',
+      homeKey: 'arsenal',
+      awayKey: 'chelsea',
+      homeName: 'Arsenal',
+      awayName: 'Chelsea',
+      homeScore: 1,
+      awayScore: 0,
+      minute: '16',
+      status: '1H',
+    });
+    expect(matches[1]).toMatchObject({
+      leagueId: '4480',
+      homeKey: 'other:lask',
+      awayKey: 'fener',
+      homeBadge: 'https://badge/lask',
+      homeScore: 2,
+      awayScore: 2,
+      minute: 'HT',
+    });
+  });
+});
+
+describe('buildLiveStandings', () => {
+  const baseEvent: ResultEvent = {
+    id: 'e1',
+    round: 1,
+    kickoff: 1,
+    home: { key: 'arsenal', slug: 'arsenal', name: 'Arsenal' },
+    away: { key: 'chelsea', slug: 'chelsea', name: 'Chelsea' },
+    homeScore: 1,
+    awayScore: 0,
+  };
+  const liveMatch: LiveMatch = {
+    id: 'l1',
+    leagueId: '4328',
+    homeKey: 'chelsea',
+    awayKey: 'liverpool',
+    homeName: 'Chelsea',
+    awayName: 'Liverpool',
+    homeScore: 2,
+    awayScore: 0,
+    minute: '60',
+  };
+
+  it('applies live scores, movement and live chips', () => {
+    const base = computeResultStandings([baseEvent]);
+    const rows = buildLiveStandings(base, [liveMatch]);
+    expect(
+      rows.map((r) => [r.name, r.points, r.goalDifference, r.movement])
+    ).toEqual([
+      ['Chelsea', 3, 1, 1],
+      ['Arsenal', 3, 1, -1],
+      ['Liverpool', 0, -2, 0],
+    ]);
+    expect(rows[0].live).toEqual({ score: '2–0', minute: '60' });
+    expect(rows[1].live).toBeUndefined();
+    expect(rows[2].live).toEqual({ score: '2–0', minute: '60' });
+  });
+
+  it('leaves the official table untouched with no live games', () => {
+    const base = computeResultStandings([baseEvent]);
+    const rows = buildLiveStandings(base, []);
+    expect(rows.map((r) => [r.name, r.movement, r.live])).toEqual([
+      ['Arsenal', 0, undefined],
+      ['Chelsea', 0, undefined],
+    ]);
   });
 });

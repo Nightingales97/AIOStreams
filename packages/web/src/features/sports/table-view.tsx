@@ -7,10 +7,15 @@ import { CREST_URLS } from './crests';
 import { FavouriteStar } from './favourite-button';
 import { useFavourites } from './favourites';
 import {
+  buildLiveStandings,
   computeStandings,
   fetchFootballSeason,
+  fetchLiveMatches,
   fetchUclStandings,
+  RESULT_LEAGUES,
   seasonCode,
+  type LiveTableRow,
+  type ResultStandingRow,
 } from './results';
 
 const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
@@ -21,21 +26,7 @@ const formClass: Record<string, string> = {
   L: 'bg-red-500/25 text-red-300',
 };
 
-interface TableRow {
-  key: string;
-  slug: string | null;
-  name: string;
-  badge?: string;
-  played: number;
-  won: number;
-  drawn: number;
-  lost: number;
-  goalsFor: number;
-  goalsAgainst: number;
-  goalDifference: number;
-  points: number;
-  form: ('W' | 'D' | 'L')[];
-}
+const liveMinute = (minute: string) => (/^\d+$/.test(minute) ? `${minute}'` : minute);
 
 /** The Premier League and Champions League tables, swappable above the table. */
 export function SportsTableView() {
@@ -53,9 +44,15 @@ export function SportsTableView() {
     staleTime: 30 * 60_000,
     enabled: league === 'ucl',
   });
+  const live = useQuery({
+    queryKey: ['sports-live-scores'],
+    queryFn: () => fetchLiveMatches(),
+    staleTime: 15_000,
+    refetchInterval: 30_000,
+  });
   const favourites = useFavourites();
 
-  const plRows = React.useMemo<TableRow[]>(
+  const plBase = React.useMemo<ResultStandingRow[]>(
     () =>
       computeStandings(season.data ?? []).map((row) => ({
         ...row,
@@ -64,8 +61,18 @@ export function SportsTableView() {
       })),
     [season.data]
   );
-  const rows: TableRow[] =
-    league === 'pl' ? plRows : ((ucl.data ?? []) as TableRow[]);
+  const base: ResultStandingRow[] =
+    league === 'pl' ? plBase : (ucl.data ?? []);
+  const leagueId =
+    league === 'pl' ? RESULT_LEAGUES[0].apiId : RESULT_LEAGUES[1].apiId;
+  const liveForLeague = React.useMemo(
+    () => (live.data ?? []).filter((match) => match.leagueId === leagueId),
+    [live.data, leagueId]
+  );
+  const rows = React.useMemo<LiveTableRow[]>(
+    () => buildLiveStandings(base, liveForLeague),
+    [base, liveForLeague]
+  );
   const loading = league === 'pl' ? season.isPending : ucl.isPending;
   const failed = league === 'pl' ? season.isError : ucl.isError;
 
@@ -86,6 +93,15 @@ export function SportsTableView() {
           ? t`Premier League table`
           : t`Champions League table`}
       </h2>
+      {liveForLeague.length > 0 && (
+        <p
+          data-ui="live-table-note"
+          className="flex items-center gap-2 text-xs font-semibold text-red-300"
+        >
+          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-red-500" />
+          {t`As it stands — live games count, updated every 30 seconds`}
+        </p>
+      )}
       {loading && (
         <div className="space-y-2">
           {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -144,7 +160,22 @@ export function SportsTableView() {
                     )}
                   >
                     <td className="px-3 py-2 tabular-nums text-[--muted]">
-                      {index + 1}
+                      <span className="inline-flex items-center gap-1">
+                        {index + 1}
+                        {row.movement !== 0 && (
+                          <span
+                            className={
+                              row.movement > 0
+                                ? 'text-[10px] font-bold text-emerald-400'
+                                : 'text-[10px] font-bold text-red-400'
+                            }
+                          >
+                            {row.movement > 0
+                              ? `▲${row.movement}`
+                              : `▼${-row.movement}`}
+                          </span>
+                        )}
+                      </span>
                     </td>
                     <td className="px-2 py-2">
                       <div className="flex items-center gap-2">
@@ -158,9 +189,21 @@ export function SportsTableView() {
                             className="h-5 w-5 shrink-0 object-contain"
                           />
                         )}
-                        <span className="truncate font-semibold">
+                        <span className="min-w-0 truncate font-semibold">
                           {row.name}
                         </span>
+                        {row.live && (
+                          <span
+                            data-ui="live-chip"
+                            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white"
+                          >
+                            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+                            {row.live.score}
+                            {row.live.minute
+                              ? ` ${liveMinute(row.live.minute)}`
+                              : ''}
+                          </span>
+                        )}
                       </div>
                     </td>
                     <td className="px-2 py-2 text-end tabular-nums">

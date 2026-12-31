@@ -860,6 +860,10 @@ msgstr "Artikel yang diperlukan untuk fail dimainkan tiada"
 msgid "Artwork"
 msgstr "Karya Seni"
 
+#: src/features/sports/table-view.tsx
+msgid "As it stands — live games count, updated every 30 seconds"
+msgstr ""
+
 #: src/features/party/in-party.tsx
 msgid "As the host"
 msgstr "Sebagai hos"

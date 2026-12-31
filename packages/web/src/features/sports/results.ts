@@ -597,3 +597,195 @@ export async function fetchFootballMatch(
     ) ?? null
   );
 }
+
+export interface LiveMatch {
+  id: string;
+  /** TheSportsDB league id: 4328 Premier League, 4480 Champions League. */
+  leagueId: string;
+  homeKey: string;
+  awayKey: string;
+  homeName: string;
+  awayName: string;
+  homeBadge?: string;
+  awayBadge?: string;
+  homeScore: number;
+  awayScore: number;
+  /** Minute, or "HT" when the feed says so. */
+  minute?: string;
+  status?: string;
+}
+
+function liveTeam(name: string, badge: string | undefined): ResultTeam {
+  const slug = slugForName(name);
+  if (slug) return { key: slug, name: TEAMS[slug].name, slug };
+  return {
+    key: `other:${teamKey(name).replace(/ /g, '-')}`,
+    name,
+    slug: null,
+    ...(badge ? { badge } : {}),
+  };
+}
+
+/** Currently playing matches from TheSportsDB's undocumented live feed. */
+export function parseLiveScores(body: unknown): LiveMatch[] {
+  const rows = (body as { livescore?: unknown } | null)?.livescore;
+  if (!Array.isArray(rows)) return [];
+  const out: LiveMatch[] = [];
+  for (const raw of rows as Record<string, unknown>[]) {
+    const leagueId = typeof raw.idLeague === 'string' ? raw.idLeague : '';
+    const homeName = typeof raw.strHomeTeam === 'string' ? raw.strHomeTeam : '';
+    const awayName = typeof raw.strAwayTeam === 'string' ? raw.strAwayTeam : '';
+    const homeScore = numberOf(raw.intHomeScore);
+    const awayScore = numberOf(raw.intAwayScore);
+    if (
+      !leagueId ||
+      !homeName ||
+      !awayName ||
+      homeScore === undefined ||
+      awayScore === undefined
+    )
+      continue;
+    const home = liveTeam(
+      homeName,
+      typeof raw.strHomeTeamBadge === 'string' ? raw.strHomeTeamBadge : undefined
+    );
+    const away = liveTeam(
+      awayName,
+      typeof raw.strAwayTeamBadge === 'string' ? raw.strAwayTeamBadge : undefined
+    );
+    const rawMinute = raw.strProgress;
+    const minute =
+      typeof rawMinute === 'number'
+        ? String(rawMinute)
+        : typeof rawMinute === 'string' && rawMinute.trim()
+          ? rawMinute.trim()
+          : undefined;
+    const status =
+      typeof raw.strStatus === 'string' ? raw.strStatus : undefined;
+    const id =
+      typeof raw.idEvent === 'string'
+        ? raw.idEvent
+        : `${leagueId}:${homeName}:${awayName}`;
+    out.push({
+      id,
+      leagueId,
+      homeKey: home.key,
+      awayKey: away.key,
+      homeName: home.name,
+      awayName: away.name,
+      ...(home.badge ? { homeBadge: home.badge } : {}),
+      ...(away.badge ? { awayBadge: away.badge } : {}),
+      homeScore,
+      awayScore,
+      ...(minute ? { minute } : {}),
+      ...(status ? { status } : {}),
+    });
+  }
+  return out;
+}
+
+/** The live soccer feed, refreshed at most every 15 seconds. */
+export async function fetchLiveMatches(): Promise<LiveMatch[]> {
+  return cachedJson(
+    'live:soccer',
+    `${API}/livescore.php?s=Soccer`,
+    15_000,
+    parseLiveScores
+  );
+}
+
+export interface LiveTableRow extends ResultStandingRow {
+  /** The in-progress match this team is playing in, when there is one. */
+  live?: { score: string; minute?: string };
+  /** Positions gained (+) or lost (-) against the finished-matches table. */
+  movement: number;
+}
+
+/** The table as it stands, counting the goals of matches still being played. */
+export function buildLiveStandings(
+  base: ResultStandingRow[],
+  live: LiveMatch[]
+): LiveTableRow[] {
+  if (live.length === 0) {
+    return base.map((row) => ({ ...row, movement: 0 }));
+  }
+  const baseRank = new Map(base.map((row, index) => [row.key, index]));
+  const table = new Map<string, ResultStandingRow>();
+  for (const row of base) table.set(row.key, { ...row, form: [...row.form] });
+  const liveInfo = new Map<string, { score: string; minute?: string }>();
+  const ensure = (
+    key: string,
+    name: string,
+    badge: string | undefined
+  ): ResultStandingRow => {
+    let row = table.get(key);
+    if (!row) {
+      row = {
+        key,
+        slug: key.startsWith('other:') ? null : key,
+        name,
+        ...(badge ? { badge } : {}),
+        played: 0,
+        won: 0,
+        drawn: 0,
+        lost: 0,
+        goalsFor: 0,
+        goalsAgainst: 0,
+        goalDifference: 0,
+        points: 0,
+        form: [],
+      };
+      table.set(key, row);
+    }
+    return row;
+  };
+  for (const match of [...live].sort((a, b) => a.id.localeCompare(b.id))) {
+    const home = ensure(match.homeKey, match.homeName, match.homeBadge);
+    const away = ensure(match.awayKey, match.awayName, match.awayBadge);
+    home.played++;
+    away.played++;
+    home.goalsFor += match.homeScore;
+    home.goalsAgainst += match.awayScore;
+    away.goalsFor += match.awayScore;
+    away.goalsAgainst += match.homeScore;
+    if (match.homeScore > match.awayScore) {
+      home.won++;
+      home.points += 3;
+      away.lost++;
+    } else if (match.homeScore < match.awayScore) {
+      away.won++;
+      away.points += 3;
+      home.lost++;
+    } else {
+      home.drawn++;
+      away.drawn++;
+      home.points++;
+      away.points++;
+    }
+    home.goalDifference = home.goalsFor - home.goalsAgainst;
+    away.goalDifference = away.goalsFor - away.goalsAgainst;
+    const info = {
+      score: `${match.homeScore}–${match.awayScore}`,
+      ...(match.minute ? { minute: match.minute } : {}),
+    };
+    liveInfo.set(home.key, info);
+    liveInfo.set(away.key, info);
+  }
+  return [...table.values()]
+    .sort(
+      (a, b) =>
+        b.points - a.points ||
+        b.goalDifference - a.goalDifference ||
+        b.goalsFor - a.goalsFor ||
+        a.name.localeCompare(b.name)
+    )
+    .map((row, index) => {
+      const before = baseRank.get(row.key);
+      const live = liveInfo.get(row.key);
+      return {
+        ...row,
+        ...(live ? { live } : {}),
+        movement: before === undefined ? 0 : before - index,
+      };
+    });
+}
