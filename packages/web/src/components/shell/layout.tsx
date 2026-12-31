@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router';
 import {
   BiCalendar,
+  BiTrophy,
   BiTv,
   BiGroup,
   BiDownload,
@@ -193,13 +194,23 @@ export function WebLayout() {
   React.useEffect(() => {
     document.documentElement.dataset.nav = nav;
   }, [nav]);
-  const live: SidebarItem | null = useLiveTvShown()
+  const liveTvShown = useLiveTvShown();
+  const live: SidebarItem | null = liveTvShown
     ? {
         id: 'live',
         name: t`Live TV`,
         iconType: BiTv,
         isCurrent: pathname.startsWith('/live'),
         onClick: go(to.live()),
+      }
+    : null;
+  const sports: SidebarItem | null = liveTvShown
+    ? {
+        id: 'sports',
+        name: t`Sports`,
+        iconType: BiTrophy,
+        isCurrent: pathname.startsWith('/sports'),
+        onClick: go(to.sports()),
       }
     : null;
   const calendar: SidebarItem = {
@@ -253,6 +264,7 @@ export function WebLayout() {
       onClick: go(to.favourites()),
     },
     ...(live ? [live] : []),
+    ...(sports ? [sports] : []),
     calendar,
     activity,
     playlists,

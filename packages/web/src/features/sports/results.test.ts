@@ -1,0 +1,176 @@
+import { describe, expect, it } from 'vitest';
+import {
+  parseFootballData,
+  parseResultEvent,
+  parseStatRows,
+  seasonCode,
+} from './results';
+
+describe('parseResultEvent', () => {
+  it('reads a finished Premier League result', () => {
+    const parsed = parseResultEvent({
+      idEvent: '2400001',
+      strLeague: 'English Premier League',
+      intRound: '18',
+      strSeason: '2026-2027',
+      strTimestamp: '2026-12-30T19:30:00',
+      strHomeTeam: 'Ipswich Town',
+      strAwayTeam: 'Chelsea',
+      intHomeScore: '0',
+      intAwayScore: '4',
+      strVenue: 'Portman Road',
+      strVideo: 'https://www.youtube.com/watch?v=8vxCm-74A6o',
+      strStatus: 'FT',
+      strHomeTeamBadge: 'https://r2.thesportsdb.com/images/media/team/badge/ipswich.png',
+    });
+    expect(parsed).toMatchObject({
+      id: '2400001',
+      leagueName: 'English Premier League',
+      round: 18,
+      kickoff: Date.parse('2026-12-30T19:30:00Z'),
+      home: { key: 'ipswich', name: 'Ipswich Town', slug: 'ipswich' },
+      away: { key: 'chelsea', name: 'Chelsea', slug: 'chelsea' },
+      homeScore: 0,
+      awayScore: 4,
+      venue: 'Portman Road',
+      videoUrl: 'https://www.youtube.com/watch?v=8vxCm-74A6o',
+      status: 'FT',
+    });
+  });
+
+  it('keeps a badge for a club without a bundled crest', () => {
+    const parsed = parseResultEvent({
+      idEvent: '2500001',
+      strLeague: 'UEFA Champions League',
+      intRound: '6',
+      strTimestamp: '2026-12-09T20:00:00',
+      strHomeTeam: 'LASK',
+      strAwayTeam: 'Fenerbahçe',
+      intHomeScore: '2',
+      intAwayScore: '2',
+      strHomeTeamBadge: 'https://r2.thesportsdb.com/images/media/team/badge/lask.png',
+    });
+    expect(parsed).toMatchObject({
+      round: 6,
+      home: {
+        key: 'other:lask',
+        name: 'LASK',
+        slug: null,
+        badge: 'https://r2.thesportsdb.com/images/media/team/badge/lask.png',
+      },
+      away: { key: 'fener', name: 'Fenerbahçe', slug: 'fener' },
+      homeScore: 2,
+      awayScore: 2,
+    });
+  });
+
+  it('ignores an event without a final score', () => {
+    expect(
+      parseResultEvent({
+        idEvent: '2400002',
+        strTimestamp: '2027-01-01T19:30:00',
+        strHomeTeam: 'Leeds United',
+        strAwayTeam: 'Everton',
+        intHomeScore: null,
+        intAwayScore: null,
+      })
+    ).toBeNull();
+    expect(parseResultEvent({})).toBeNull();
+  });
+});
+
+describe('parseStatRows', () => {
+  it('reads numeric stat rows', () => {
+    const rows = parseStatRows({
+      eventstats: [
+        { strStat: 'Passes accurate', intHome: '287', intAway: '490' },
+        { strStat: 'Blocked Shots', intHome: '4', intAway: '7' },
+        { strStat: 'Bad row', intHome: null, intAway: '' },
+      ],
+    });
+    expect(rows).toEqual([
+      { label: 'Passes accurate', home: 287, away: 490 },
+      { label: 'Blocked Shots', home: 4, away: 7 },
+    ]);
+    expect(parseStatRows(null)).toEqual([]);
+    expect(parseStatRows({})).toEqual([]);
+  });
+});
+
+describe('seasonCode', () => {
+  it('names the season a date falls in', () => {
+    expect(seasonCode(Date.parse('2026-12-30T19:30:00Z'))).toBe('2627');
+    expect(seasonCode(Date.parse('2027-01-01T19:30:00Z'))).toBe('2627');
+    expect(seasonCode(Date.parse('2027-05-24T19:30:00Z'))).toBe('2627');
+    expect(seasonCode(Date.parse('2027-08-14T11:30:00Z'))).toBe('2728');
+  });
+});
+
+describe('parseFootballData', () => {
+  it('reads football-data.co.uk match stats and maps team names to slugs', () => {
+    const matches = parseFootballData({
+      matches: [
+        {
+          d: '2026-12-30',
+          h: 'Ipswich',
+          a: 'Chelsea',
+          hthg: 0,
+          htag: 1,
+          hxg: 0.15,
+          axg: 1.51,
+          hs: 4,
+          as: 18,
+          hst: 1,
+          ast: 7,
+          hc: 3,
+          ac: 9,
+          hf: 10,
+          af: 9,
+          hy: 2,
+          ay: 1,
+          hr: 0,
+          ar: 0,
+          ref: 'D England',
+        },
+      ],
+    });
+    expect(matches).toEqual([
+      {
+        date: '2026-12-30',
+        homeKey: 'ipswich',
+        awayKey: 'chelsea',
+        halfTimeHome: 0,
+        halfTimeAway: 1,
+        homeXg: 0.15,
+        awayXg: 1.51,
+        homeShots: 4,
+        awayShots: 18,
+        homeOnTarget: 1,
+        awayOnTarget: 7,
+        homeCorners: 3,
+        awayCorners: 9,
+        homeFouls: 10,
+        awayFouls: 9,
+        homeYellow: 2,
+        awayYellow: 1,
+        homeRed: 0,
+        awayRed: 0,
+        referee: 'D England',
+      },
+    ]);
+  });
+
+  it('maps Manchester and Forest shorthand, and keeps unknown clubs', () => {
+    const matches = parseFootballData({
+      matches: [
+        { d: '2026-12-30', h: 'Man United', a: "Nott'm Forest" },
+        { d: '2026-12-30', h: 'Man City', a: 'Some Town' },
+        { d: 'bad' },
+      ],
+    });
+    expect(matches.map((m) => [m.homeKey, m.awayKey])).toEqual([
+      ['manutd', 'forest'],
+      ['mancity', 'other:some-town'],
+    ]);
+  });
+});

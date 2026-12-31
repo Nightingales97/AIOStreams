@@ -958,6 +958,10 @@ msgstr "Before the end"
 msgid "Below zero plays the sound earlier, as for wireless headphones that lag behind the picture."
 msgstr "Below zero plays the sound earlier, as for wireless headphones that lag behind the picture."
 
+#: src/app/sports/page.tsx
+msgid "Best"
+msgstr "Best"
+
 #: src/features/player/options.tsx
 #: src/lib/input/actions.ts
 msgid "Bigger subtitles"
@@ -1187,6 +1191,10 @@ msgstr "Channels"
 msgid "Channels show here once your setup has an addon with live TV."
 msgstr "Channels show here once your setup has an addon with live TV."
 
+#: src/app/sports/page.tsx
+msgid "Channels showing this match"
+msgstr "Channels showing this match"
+
 #: src/features/player/chapters.tsx
 #: src/features/player/keys.ts
 msgid "Chapter {number}"
@@ -1415,6 +1423,10 @@ msgstr "Copy stream link"
 msgid "Corner button"
 msgstr "Corner button"
 
+#: src/app/sports/result/page.tsx
+msgid "Corners"
+msgstr "Corners"
+
 #: src/app/player/page.tsx
 #: src/features/playlists/playlists.tsx
 msgid "Could not add to {name}"
@@ -1475,6 +1487,10 @@ msgstr "Could not list the episodes"
 msgid "Could not load Live TV"
 msgstr "Could not load Live TV"
 
+#: src/features/sports/results-view.tsx
+msgid "Could not load recent results."
+msgstr "Could not load recent results."
+
 #: src/app/calendar/page.tsx
 msgid "Could not load the calendar"
 msgstr "Could not load the calendar"
@@ -1483,9 +1499,17 @@ msgstr "Could not load the calendar"
 msgid "Could not load the episodes."
 msgstr "Could not load the episodes."
 
+#: src/app/sports/page.tsx
+msgid "Could not load the guide for the Sports page."
+msgstr "Could not load the guide for the Sports page."
+
 #: src/app/history/page.tsx
 msgid "Could not load the history"
 msgstr "Could not load the history"
+
+#: src/app/sports/result/page.tsx
+msgid "Could not load the match stats."
+msgstr "Could not load the match stats."
 
 #: src/features/playlists/playlists.tsx
 msgid "Could not load the playlists."
@@ -1503,6 +1527,10 @@ msgstr "Could not load their work"
 msgid "Could not load this catalog"
 msgstr "Could not load this catalog"
 
+#: src/app/sports/result/page.tsx
+msgid "Could not load this match."
+msgstr "Could not load this match."
+
 #: src/app/person/page.tsx
 msgid "Could not load this person"
 msgstr "Could not load this person"
@@ -1510,6 +1538,10 @@ msgstr "Could not load this person"
 #: src/features/playlists/playlists.tsx
 msgid "Could not load this playlist."
 msgstr "Could not load this playlist."
+
+#: src/features/sports/results-view.tsx
+msgid "Could not load this round's results."
+msgstr "Could not load this round's results."
 
 #: src/app/item/page.tsx
 msgid "Could not load this title"
@@ -2073,6 +2105,10 @@ msgstr "Exit picture-in-picture"
 msgid "ExoPlayer, which uses less battery, and mpv for a video this device has no decoder for."
 msgstr "ExoPlayer, which uses less battery, and mpv for a video this device has no decoder for."
 
+#: src/app/sports/result/page.tsx
+msgid "Expected goals (xG)"
+msgstr "Expected goals (xG)"
+
 #: src/app/history/page.tsx
 msgid "Export"
 msgstr "Export"
@@ -2185,6 +2221,10 @@ msgstr "First aired"
 msgid "Fit"
 msgstr "Fit"
 
+#: src/app/sports/page.tsx
+msgid "Fixtures"
+msgstr "Fixtures"
+
 #: src/app/settings/interface.tsx
 msgid "Floating"
 msgstr "Floating"
@@ -2240,6 +2280,10 @@ msgstr "Formats"
 #: src/components/shell/history-buttons.tsx
 msgid "Forward"
 msgstr "Forward"
+
+#: src/app/sports/result/page.tsx
+msgid "Fouls"
+msgstr "Fouls"
 
 #: src/lib/hosts/shell/player.ts
 msgid "Frame timings"
@@ -2417,6 +2461,10 @@ msgstr "Hide episodes"
 msgid "Hide QR code"
 msgstr "Hide QR code"
 
+#: src/app/sports/result/page.tsx
+msgid "Highlights"
+msgstr "Highlights"
+
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "History"
@@ -2507,6 +2555,10 @@ msgstr "How these work"
 #: src/app/settings/about.tsx
 msgid "How to use the app and what each setting does."
 msgstr "How to use the app and what each setting does."
+
+#: src/app/sports/result/page.tsx
+msgid "HT"
+msgstr "HT"
 
 #: src/lib/subtitles/style.ts
 msgid "Huge"
@@ -2828,6 +2880,7 @@ msgstr "Lists versions that play straight from a torrent's peers."
 msgid "Lists versions this device downloads from usenet itself, from the servers your setup names. Its connections count toward each server's limit."
 msgstr "Lists versions this device downloads from usenet itself, from the servers your setup names. Its connections count toward each server's limit."
 
+#: src/app/sports/page.tsx
 #: src/features/player/live.tsx
 msgid "Live"
 msgstr "Live"
@@ -2931,6 +2984,10 @@ msgstr "Marked as watched"
 msgid "Marked unwatched"
 msgstr "Marked unwatched"
 
+#: src/app/sports/result/page.tsx
+msgid "Match stats"
+msgstr "Match stats"
+
 #: src/app/settings/player.tsx
 msgid "Match the video's frame rate"
 msgstr "Match the video's frame rate"
@@ -3015,6 +3072,10 @@ msgstr "More languages ({hidden})"
 #: src/app/item/_components/similar.tsx
 msgid "More like this"
 msgstr "More like this"
+
+#: src/app/sports/result/page.tsx
+msgid "More stats"
+msgstr "More stats"
 
 #: src/app/settings/_components/common.tsx
 msgid "Move {name} down"
@@ -3234,6 +3295,10 @@ msgstr "No episodes to download there"
 msgid "No favourite channels yet."
 msgstr "No favourite channels yet."
 
+#: src/features/sports/results-view.tsx
+msgid "No finished matches in this round yet."
+msgstr "No finished matches in this round yet."
+
 #: src/app/settings/cache.tsx
 #: src/app/settings/streaming.tsx
 msgid "No limit"
@@ -3246,6 +3311,10 @@ msgstr "No line matches."
 #: src/app/live-tv/page.tsx
 msgid "No live TV here"
 msgstr "No live TV here"
+
+#: src/app/sports/result/page.tsx
+msgid "No match stats are available for this game."
+msgstr "No match stats are available for this game."
 
 #: src/features/party/chat.tsx
 msgid "No messages yet. Say hello."
@@ -3278,6 +3347,14 @@ msgstr "No playable version was found"
 #: src/features/playlists/playlists.tsx
 msgid "No playlists yet. Make one here, or add a title to one from its menu."
 msgstr "No playlists yet. Make one here, or add a title to one from its menu."
+
+#: src/app/sports/page.tsx
+msgid "No Premier League or Champions League fixtures in the guide right now."
+msgstr "No Premier League or Champions League fixtures in the guide right now."
+
+#: src/features/sports/results-view.tsx
+msgid "No results to show yet."
+msgstr "No results to show yet."
 
 #: src/lib/jellyfin/servers.ts
 msgid "No server answered at that address."
@@ -3528,6 +3605,10 @@ msgstr "On home and in the navigation"
 msgid "On home while the hero rotates, in search and in grids. Under a mouse a card pops out; with a keyboard or remote it opens out to its details."
 msgstr "On home while the hero rotates, in search and in grids. Under a mouse a card pops out; with a keyboard or remote it opens out to its details."
 
+#: src/app/sports/page.tsx
+msgid "On now"
+msgstr "On now"
+
 #: src/lib/discord.ts
 msgid "On the calendar"
 msgstr "On the calendar"
@@ -3718,6 +3799,10 @@ msgstr "Original language"
 #: src/lib/playback/player-choice.ts
 msgid "Other app"
 msgstr "Other app"
+
+#: src/app/sports/page.tsx
+msgid "Other channels showing this match"
+msgstr "Other channels showing this match"
 
 #: src/features/remote/remote-sheet.tsx
 msgid "Other devices"
@@ -4210,6 +4295,10 @@ msgstr "Posters and grids"
 msgid "Posters, backdrops, logos and photos."
 msgstr "Posters, backdrops, logos and photos."
 
+#: src/app/sports/page.tsx
+msgid "Premier League · Champions League"
+msgstr "Premier League · Champions League"
+
 #: src/app/settings/theme.tsx
 msgid "Presets"
 msgstr "Presets"
@@ -4435,6 +4524,14 @@ msgstr "Reconnecting…"
 msgid "Red"
 msgstr "Red"
 
+#: src/app/sports/result/page.tsx
+msgid "Red cards"
+msgstr "Red cards"
+
+#: src/app/sports/result/page.tsx
+msgid "Referee"
+msgstr "Referee"
+
 #: src/app/item/_components/no-details.tsx
 #: src/components/media/no-catalogs.tsx
 msgid "Refresh"
@@ -4610,6 +4707,10 @@ msgstr "Restart to switch"
 msgid "Restore"
 msgstr "Restore"
 
+#: src/app/sports/page.tsx
+msgid "Results"
+msgstr "Results"
+
 #: src/app/settings/cache.tsx
 msgid "Results of what you searched for."
 msgstr "Results of what you searched for."
@@ -4663,6 +4764,11 @@ msgstr "Rotates through featured titles"
 #: src/components/media/scores.tsx
 msgid "Rotten Tomatoes audience"
 msgstr "Rotten Tomatoes audience"
+
+#: src/app/sports/result/page.tsx
+#: src/features/sports/results-view.tsx
+msgid "Round"
+msgstr "Round"
 
 #: src/app/settings/browsing.tsx
 msgid "Row"
@@ -5001,6 +5107,14 @@ msgstr "Shift"
 msgid "Shortcuts"
 msgstr "Shortcuts"
 
+#: src/app/sports/result/page.tsx
+msgid "Shots"
+msgstr "Shots"
+
+#: src/app/sports/result/page.tsx
+msgid "Shots on target"
+msgstr "Shots on target"
+
 #. A dot under the banner that brings this title up
 #: src/components/media/hero.tsx
 msgid "Show {name}"
@@ -5009,6 +5123,10 @@ msgstr "Show {name}"
 #: src/app/settings/playback.tsx
 msgid "Show a skip button"
 msgstr "Show a skip button"
+
+#: src/features/sports/results-view.tsx
+msgid "Show earlier rounds"
+msgstr "Show earlier rounds"
 
 #: src/app/history/page.tsx
 msgid "Show episodes"
@@ -5337,6 +5455,11 @@ msgstr "Speed up while held"
 msgctxt "genre"
 msgid "Sport"
 msgstr "Sport"
+
+#: src/app/sports/page.tsx
+#: src/components/shell/layout.tsx
+msgid "Sports"
+msgstr "Sports"
 
 #: src/app/settings/apps.tsx
 msgid "Stable"
@@ -6104,6 +6227,10 @@ msgstr "This item was not found"
 msgid "This link didn't start: {error}"
 msgstr "This link didn't start: {error}"
 
+#: src/app/sports/result/page.tsx
+msgid "This match was not found."
+msgstr "This match was not found."
+
 #: src/app/sign-in/page.tsx
 msgid "This profile has a PIN."
 msgstr "This profile has a PIN."
@@ -6220,10 +6347,12 @@ msgstr "Titles, synopses and version names stay in the language the server sends
 
 #: src/app/calendar/page.tsx
 #: src/app/live-tv/page.tsx
+#: src/app/sports/page.tsx
 msgid "Today"
 msgstr "Today"
 
 #: src/app/live-tv/page.tsx
+#: src/app/sports/page.tsx
 msgid "Tomorrow"
 msgstr "Tomorrow"
 
@@ -6678,6 +6807,10 @@ msgstr "Watch along"
 msgid "Watch as someone else on this configuration. A profile with a PIN needs it again after switching away."
 msgstr "Watch as someone else on this configuration. A profile with a PIN needs it again after switching away."
 
+#: src/app/sports/result/page.tsx
+msgid "Watch highlights"
+msgstr "Watch highlights"
+
 #: src/app/settings/playback.tsx
 msgid "Watch parties"
 msgstr "Watch parties"
@@ -6932,6 +7065,10 @@ msgstr "Year"
 #: src/lib/i18n.ts
 msgid "Yellow"
 msgstr "Yellow"
+
+#: src/app/sports/result/page.tsx
+msgid "Yellow cards"
+msgstr "Yellow cards"
 
 #: src/app/live-tv/page.tsx
 msgid "Yesterday"

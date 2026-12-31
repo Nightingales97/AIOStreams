@@ -19,6 +19,8 @@ import { DiscoverIndex, DiscoverPage } from './app/discover/page';
 import { FavouritesPage } from './app/favourites/page';
 import { CalendarPage } from './app/calendar/page';
 import { LiveTvPage } from './app/live-tv/page';
+import { SportsPage } from './app/sports/page';
+import { SportsResultPage } from './app/sports/result/page';
 import { SearchPage } from './app/search/page';
 import { ItemPage } from './app/item/page';
 import { PersonPage } from './app/person/page';
@@ -86,6 +88,23 @@ const liveRoute = createRoute({
     page: ({ search }) => (
       <LiveTvPage group={search.group} view={search.view} />
     ),
+  },
+});
+
+const sportsRoute = createRoute({
+  getParentRoute: () => shellRoute,
+  path: '/sports',
+  validateSearch: (search: Record<string, unknown>) => ({
+    tab: search.tab == null ? undefined : String(search.tab),
+  }),
+  staticData: { page: ({ search }) => <SportsPage tab={search.tab} /> },
+});
+
+const sportsResultRoute = createRoute({
+  getParentRoute: () => shellRoute,
+  path: '/sports/result/$eventId',
+  staticData: {
+    page: ({ params }) => <SportsResultPage eventId={params.eventId} />,
   },
 });
 
@@ -265,6 +284,8 @@ const routeTree = rootRoute.addChildren([
     downloadsRoute,
     favouritesRoute,
     liveRoute,
+    sportsRoute,
+    sportsResultRoute,
     calendarRoute,
     settingsRoute,
     searchRoute,

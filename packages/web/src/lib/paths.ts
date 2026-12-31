@@ -13,6 +13,9 @@ export const to = {
   downloads: '/downloads',
   calendar: (month?: string) =>
     month ? `/calendar?month=${month}` : '/calendar',
+  sports: (tab?: string) =>
+    tab && tab !== 'fixtures' ? `/sports?tab=${tab}` : '/sports',
+  sportsResult: (eventId: string) => `/sports/result/${eventId}`,
   favourites: (kind?: string) =>
     kind ? `/favourites?kind=${kind}` : '/favourites',
   live: (opts: { group?: string; view?: string } = {}) => {

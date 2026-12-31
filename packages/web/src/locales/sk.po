@@ -522,6 +522,16 @@ msgstr "Účet"
 msgid "Account and server"
 msgstr "Účet a server"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Action"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Action & Adventure"
+msgstr ""
+
 #: src/app/history/page.tsx
 msgid "Actions"
 msgstr "Akcie"
@@ -641,6 +651,11 @@ msgstr "Reklamy"
 msgid "Advanced"
 msgstr "Pokročilé"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Adventure"
+msgstr ""
+
 #: src/lib/streams/index.ts
 msgid "Ahead"
 msgstr "V predstihu"
@@ -656,6 +671,10 @@ msgstr "Vysiela sa"
 #: src/lib/format.ts
 msgid "Airs {day} · {until}"
 msgstr "Vysiela sa {day} · {until}"
+
+#: src/app/item/_components/header.tsx
+msgid "airs {until}"
+msgstr ""
 
 #: src/app/discover/page.tsx
 #: src/app/favourites/page.tsx
@@ -727,6 +746,16 @@ msgstr "Aplikácia pre Android"
 #: src/app/settings/player.tsx
 msgid "Android's own player, which uses less battery: the screen shows the video as the device decodes it, at the video's frame rate. Plays video the device can decode. Styled subtitles look as they do in mpv."
 msgstr "Vlastný prehrávač systému Android s nižšou spotrebou batérie: obrazovka zobrazuje video tak, ako ho zariadenie dekóduje, pri jeho snímkovej frekvencii. Prehrá video, ktoré zariadenie dokáže dekódovať. Štylizované titulky vyzerajú rovnako ako v mpv."
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Animation"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Anime"
+msgstr ""
 
 #: src/app/settings/player.tsx
 #: src/lib/input/actions.ts
@@ -933,10 +962,19 @@ msgstr "Pred koncom"
 msgid "Below zero plays the sound earlier, as for wireless headphones that lag behind the picture."
 msgstr "Záporná hodnota posunie zvuk dopredu, čo pomáha napríklad pri bezdrôtových slúchadlách s oneskorením oproti obrazu."
 
+#: src/app/sports/page.tsx
+msgid "Best"
+msgstr ""
+
 #: src/features/player/options.tsx
 #: src/lib/input/actions.ts
 msgid "Bigger subtitles"
 msgstr "Väčšie titulky"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Biography"
+msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "Bitrate"
@@ -1157,6 +1195,10 @@ msgstr "Kanály"
 msgid "Channels show here once your setup has an addon with live TV."
 msgstr "Kanály sa tu zobrazia, keď bude vaše nastavenie obsahovať doplnok so živým vysielaním."
 
+#: src/app/sports/page.tsx
+msgid "Channels showing this match"
+msgstr ""
+
 #: src/features/player/chapters.tsx
 #: src/features/player/keys.ts
 msgid "Chapter {number}"
@@ -1267,6 +1309,11 @@ msgstr "Farby, sklo a vlastné CSS"
 #: src/app/settings/browsing.tsx
 msgid "Combine movie and show results"
 msgstr "Zlúčenie výsledkov filmov a seriálov"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Comedy"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 #: src/lib/playback/controller.ts
@@ -1380,6 +1427,10 @@ msgstr "Skopírujte odkaz na stream"
 msgid "Corner button"
 msgstr "Tlačidlo v rohu"
 
+#: src/app/sports/result/page.tsx
+msgid "Corners"
+msgstr ""
+
 #: src/app/player/page.tsx
 #: src/features/playlists/playlists.tsx
 msgid "Could not add to {name}"
@@ -1440,6 +1491,10 @@ msgstr "Nepodarilo sa načítať zoznam epizód"
 msgid "Could not load Live TV"
 msgstr "Nepodarilo sa načítať živé vysielanie"
 
+#: src/features/sports/results-view.tsx
+msgid "Could not load recent results."
+msgstr ""
+
 #: src/app/calendar/page.tsx
 msgid "Could not load the calendar"
 msgstr "Kalendár sa nepodarilo načítať"
@@ -1448,9 +1503,17 @@ msgstr "Kalendár sa nepodarilo načítať"
 msgid "Could not load the episodes."
 msgstr "Nepodarilo sa načítať epizódy."
 
+#: src/app/sports/page.tsx
+msgid "Could not load the guide for the Sports page."
+msgstr ""
+
 #: src/app/history/page.tsx
 msgid "Could not load the history"
 msgstr "Nepodarilo sa načítať históriu"
+
+#: src/app/sports/result/page.tsx
+msgid "Could not load the match stats."
+msgstr ""
 
 #: src/features/playlists/playlists.tsx
 msgid "Could not load the playlists."
@@ -1468,6 +1531,10 @@ msgstr "Nepodarilo sa načítať tvorbu"
 msgid "Could not load this catalog"
 msgstr "Nepodarilo sa načítať tento katalóg"
 
+#: src/app/sports/result/page.tsx
+msgid "Could not load this match."
+msgstr ""
+
 #: src/app/person/page.tsx
 msgid "Could not load this person"
 msgstr "Nepodarilo sa načítať túto osobu"
@@ -1475,6 +1542,10 @@ msgstr "Nepodarilo sa načítať túto osobu"
 #: src/features/playlists/playlists.tsx
 msgid "Could not load this playlist."
 msgstr "Nepodarilo sa načítať tento zoznam."
+
+#: src/features/sports/results-view.tsx
+msgid "Could not load this round's results."
+msgstr ""
 
 #: src/app/item/page.tsx
 msgid "Could not load this title"
@@ -1564,6 +1635,11 @@ msgstr "Titulky na konci epizódy prenechá výzve pre ďalšiu epizódu, ak sa 
 #: src/components/media/people.tsx
 msgid "Crew"
 msgstr "Štáb"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Crime"
+msgstr ""
 
 #: src/app/settings/theme.tsx
 msgid "Crimson"
@@ -1761,6 +1837,11 @@ msgstr "Pripnutý"
 msgid "Docked keeps it in a column of its own. Floating hovers it over the page, a little in from the edge. Corner button shrinks it to the current page's button in the top corner, which opens into the whole menu."
 msgstr "Režim Pripnutý ho ponechá vo vlastnom stĺpci. Plávajúci ho zobrazí nad stránkou kúsok od okraja. Tlačidlo v rohu ho zmenší na tlačidlo aktuálnej stránky v hornom rohu, ktoré otvorí celú ponuku."
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Documentary"
+msgstr ""
+
 #: src/app/settings/about.tsx
 msgid "Documentation"
 msgstr "Dokumentácia"
@@ -1865,6 +1946,11 @@ msgstr "Súbežné sťahovania"
 #: src/app/settings/downloads.tsx
 msgid "Downloads wait for Wi-Fi or another unmetered network rather than use mobile data."
 msgstr "Sťahovania počkajú na Wi-Fi alebo inú neobmedzenú sieť namiesto využívania mobilných dát."
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Drama"
+msgstr ""
 
 #: src/app/settings/player.tsx
 msgid "Draw subtitles on the graphics card"
@@ -2023,6 +2109,10 @@ msgstr "Ukončite obraz v obraze"
 msgid "ExoPlayer, which uses less battery, and mpv for a video this device has no decoder for."
 msgstr "ExoPlayer s nižšou spotrebou batérie a mpv pre videá, na ktoré zariadenie nemá dekodér."
 
+#: src/app/sports/result/page.tsx
+msgid "Expected goals (xG)"
+msgstr ""
+
 #: src/app/history/page.tsx
 msgid "Export"
 msgstr "Exportujte"
@@ -2039,6 +2129,16 @@ msgstr "Prelínanie"
 #: src/lib/streams/index.ts
 msgid "Failed"
 msgstr "Zlyhalo"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Family"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Fantasy"
+msgstr ""
 
 #: src/features/remote/remote-sheet.tsx
 #: src/lib/input/keys.ts
@@ -2125,6 +2225,10 @@ msgstr "Prvé vysielanie"
 msgid "Fit"
 msgstr "Prispôsobenie"
 
+#: src/app/sports/page.tsx
+msgid "Fixtures"
+msgstr ""
+
 #: src/app/settings/interface.tsx
 msgid "Floating"
 msgstr "Plávajúci"
@@ -2181,6 +2285,10 @@ msgstr "Formáty"
 msgid "Forward"
 msgstr "Dopredu"
 
+#: src/app/sports/result/page.tsx
+msgid "Fouls"
+msgstr ""
+
 #: src/lib/hosts/shell/player.ts
 msgid "Frame timings"
 msgstr "Časovanie snímok"
@@ -2208,6 +2316,11 @@ msgstr "Plné"
 #: src/lib/input/actions.ts
 msgid "Full screen"
 msgstr "Celá obrazovka"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Game Show"
+msgstr ""
 
 #: src/lib/input/actions.ts
 msgid "General"
@@ -2352,6 +2465,15 @@ msgstr "Skryte epizódy"
 msgid "Hide QR code"
 msgstr "Skryte QR kód"
 
+#: src/app/sports/result/page.tsx
+msgid "Highlights"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "History"
+msgstr ""
+
 #. Holding the next key down, as in Hold + Enter
 #: src/lib/input/keys.ts
 msgid "Hold"
@@ -2380,6 +2502,11 @@ msgstr "Domov, plagáty, ukážky a epizódy"
 #: src/app/settings/theme.tsx
 msgid "Home, search and catalogs"
 msgstr "Domovská obrazovka, vyhľadávanie a katalógy"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Horror"
+msgstr ""
 
 #: src/features/party/in-party.tsx
 msgid "Host"
@@ -2432,6 +2559,10 @@ msgstr "Ako to funguje"
 #: src/app/settings/about.tsx
 msgid "How to use the app and what each setting does."
 msgstr "Ako aplikáciu používať a čo robí každé nastavenie."
+
+#: src/app/sports/result/page.tsx
+msgid "HT"
+msgstr ""
 
 #: src/lib/subtitles/style.ts
 msgid "Huge"
@@ -2618,6 +2749,11 @@ msgstr "Klávesové skratky"
 msgid "Keys, remotes and gamepads"
 msgstr "Klávesy, diaľkové ovládače a gamepady"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Kids"
+msgstr ""
+
 #: src/app/settings/_components/version-settings.tsx
 msgid "Label"
 msgstr "Označenie"
@@ -2748,6 +2884,7 @@ msgstr "Zobrazí verzie, ktoré sa prehrávajú priamo od peerov torrentu."
 msgid "Lists versions this device downloads from usenet itself, from the servers your setup names. Its connections count toward each server's limit."
 msgstr "Zobrazí verzie, ktoré toto zariadenie samo sťahuje z Usenetu zo serverov uvedených vo vašom nastavení. Jeho pripojenia sa započítavajú do limitu každého servera."
 
+#: src/app/sports/page.tsx
 #: src/features/player/live.tsx
 msgid "Live"
 msgstr "Naživo"
@@ -2851,6 +2988,10 @@ msgstr "Označené ako pozreté"
 msgid "Marked unwatched"
 msgstr "Označené ako nepozreté"
 
+#: src/app/sports/result/page.tsx
+msgid "Match stats"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Match the video's frame rate"
 msgstr "Prispôsobenie snímkovej frekvencie videa"
@@ -2936,6 +3077,10 @@ msgstr "Ďalšie jazyky ({hidden})"
 msgid "More like this"
 msgstr "Podobné tituly"
 
+#: src/app/sports/result/page.tsx
+msgid "More stats"
+msgstr ""
+
 #: src/app/settings/_components/common.tsx
 msgid "Move {name} down"
 msgstr "Presuňte {name} nadol"
@@ -2991,6 +3136,16 @@ msgstr "mpv priamo v tomto okne s ovládacími prvkami a nastaveniami prehrávan
 msgid "mpv.conf, input.conf, scripts and shaders in this folder apply to the built-in mpv."
 msgstr "mpv.conf, input.conf, skripty a shadery v tomto priečinku sa použijú pre vstavaný mpv."
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Music"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Musical"
+msgstr ""
+
 #: src/features/player/picture-in-picture.tsx
 #: src/features/player/volume.tsx
 #: src/lib/input/actions.ts
@@ -3000,6 +3155,11 @@ msgstr "Stlmte"
 #: src/lib/input/keys.ts
 msgid "Mute key"
 msgstr "Tlačidlo stlmenia"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Mystery"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/components/media/sort-picker.tsx
@@ -3034,6 +3194,11 @@ msgstr "Nový kód"
 #: src/features/playlists/playlists.tsx
 msgid "New playlist"
 msgstr "Nový zoznam"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "News"
+msgstr ""
 
 #: src/features/player/controls.tsx
 #: src/features/remote/remote-sheet.tsx
@@ -3134,6 +3299,10 @@ msgstr "Nie sú tu žiadne epizódy na stiahnutie"
 msgid "No favourite channels yet."
 msgstr "Zatiaľ nemáte žiadne obľúbené kanály."
 
+#: src/features/sports/results-view.tsx
+msgid "No finished matches in this round yet."
+msgstr ""
+
 #: src/app/settings/cache.tsx
 #: src/app/settings/streaming.tsx
 msgid "No limit"
@@ -3146,6 +3315,10 @@ msgstr "Žiadna veta nezodpovedá."
 #: src/app/live-tv/page.tsx
 msgid "No live TV here"
 msgstr "Nie je tu žiadne živé vysielanie"
+
+#: src/app/sports/result/page.tsx
+msgid "No match stats are available for this game."
+msgstr ""
 
 #: src/features/party/chat.tsx
 msgid "No messages yet. Say hello."
@@ -3178,6 +3351,14 @@ msgstr "Nenašla sa žiadna prehrateľná verzia"
 #: src/features/playlists/playlists.tsx
 msgid "No playlists yet. Make one here, or add a title to one from its menu."
 msgstr "Zatiaľ nemáte žiadne zoznamy. Vytvorte si nový tu alebo do nejakého pridajte titul cez jeho ponuku."
+
+#: src/app/sports/page.tsx
+msgid "No Premier League or Champions League fixtures in the guide right now."
+msgstr ""
+
+#: src/features/sports/results-view.tsx
+msgid "No results to show yet."
+msgstr ""
 
 #: src/lib/jellyfin/servers.ts
 msgid "No server answered at that address."
@@ -3428,6 +3609,10 @@ msgstr "Na domovskej stránke a v navigácii"
 msgid "On home while the hero rotates, in search and in grids. Under a mouse a card pops out; with a keyboard or remote it opens out to its details."
 msgstr "Na domovskej stránke počas striedania hlavného bannera, vo vyhľadávaní a v mriežkach. Pod kurzorom myši karta vystúpi dopredu; pomocou klávesnice alebo diaľkového ovládača zobrazí podrobnosti."
 
+#: src/app/sports/page.tsx
+msgid "On now"
+msgstr ""
+
 #: src/lib/discord.ts
 msgid "On the calendar"
 msgstr "V kalendári"
@@ -3443,6 +3628,10 @@ msgstr "Na tomto serveri"
 #: src/app/settings/interface.tsx
 msgid "On wide screens"
 msgstr "Na širokých obrazovkách"
+
+#: src/app/servers/page.tsx
+msgid "On your network"
+msgstr ""
 
 #: src/components/shell/usage-stats.tsx
 msgid "Once a day, the app sends an anonymous count with your type of device, system, app version, language, and country and region. Nothing that identifies you or what you watch is kept."
@@ -3614,6 +3803,10 @@ msgstr "Pôvodný jazyk"
 #: src/lib/playback/player-choice.ts
 msgid "Other app"
 msgstr "Iná aplikácia"
+
+#: src/app/sports/page.tsx
+msgid "Other channels showing this match"
+msgstr ""
 
 #: src/features/remote/remote-sheet.tsx
 msgid "Other devices"
@@ -4106,6 +4299,10 @@ msgstr "Plagáty a mriežky"
 msgid "Posters, backdrops, logos and photos."
 msgstr "Plagáty, pozadia, logá a fotografie."
 
+#: src/app/sports/page.tsx
+msgid "Premier League · Champions League"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Presets"
 msgstr "Predvoľby"
@@ -4297,6 +4494,11 @@ msgid "Reads and decodes the file itself and draws it on the graphics card, so i
 msgstr "Súbor si sám prečíta, dekóduje a vykreslí na grafickej karte, takže prehrá aj formáty, ktoré tento prehliadač nezvládne, napríklad HEVC, Dolby Vision, AC-3, E-AC-3, TrueHD a DTS. Verziu, ktorú neprehrá, odovzdá vlastnému prehrávaču tohto prehliadača."
 
 #: src/lib/format.ts
+msgctxt "genre"
+msgid "Reality"
+msgstr ""
+
+#: src/lib/format.ts
 msgid "Recap"
 msgstr "Súhrn"
 
@@ -4325,6 +4527,14 @@ msgstr "Opätovne sa pripája…"
 #: src/lib/i18n.ts
 msgid "Red"
 msgstr "Červená"
+
+#: src/app/sports/result/page.tsx
+msgid "Red cards"
+msgstr ""
+
+#: src/app/sports/result/page.tsx
+msgid "Referee"
+msgstr ""
 
 #: src/app/item/_components/no-details.tsx
 #: src/components/media/no-catalogs.tsx
@@ -4501,6 +4711,10 @@ msgstr "Prepnutie po reštarte"
 msgid "Restore"
 msgstr "Obnovte"
 
+#: src/app/sports/page.tsx
+msgid "Results"
+msgstr ""
+
 #: src/app/settings/cache.tsx
 msgid "Results of what you searched for."
 msgstr "Výsledky Vašich vyhľadávaní."
@@ -4542,6 +4756,11 @@ msgstr "Posun dozadu"
 msgid "Right"
 msgstr "Doprava"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Romance"
+msgstr ""
+
 #: src/app/settings/browsing.tsx
 msgid "Rotates through featured titles"
 msgstr "Striedanie odporúčaných titulov"
@@ -4549,6 +4768,11 @@ msgstr "Striedanie odporúčaných titulov"
 #: src/components/media/scores.tsx
 msgid "Rotten Tomatoes audience"
 msgstr "Rotten Tomatoes (diváci)"
+
+#: src/app/sports/result/page.tsx
+#: src/features/sports/results-view.tsx
+msgid "Round"
+msgstr ""
 
 #: src/app/settings/browsing.tsx
 msgid "Row"
@@ -4669,6 +4893,21 @@ msgstr "Zobrazil sa titulok"
 #: src/components/shell/link-code.tsx
 msgid "Scan the code with your phone, or open this address in a browser."
 msgstr "Naskenujte kód telefónom alebo otvorte túto adresu v prehliadači."
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Sci-Fi"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Sci-Fi & Fantasy"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Science Fiction"
+msgstr ""
 
 #: src/app/item/_components/trailer.tsx
 msgid "Scroll up for playback controls"
@@ -4872,6 +5111,14 @@ msgstr "Shift"
 msgid "Shortcuts"
 msgstr "Skratky"
 
+#: src/app/sports/result/page.tsx
+msgid "Shots"
+msgstr ""
+
+#: src/app/sports/result/page.tsx
+msgid "Shots on target"
+msgstr ""
+
 #. A dot under the banner that brings this title up
 #: src/components/media/hero.tsx
 msgid "Show {name}"
@@ -4880,6 +5127,10 @@ msgstr "Zobrazte {name}"
 #: src/app/settings/playback.tsx
 msgid "Show a skip button"
 msgstr "Zobrazenie tlačidla preskočenia"
+
+#: src/features/sports/results-view.tsx
+msgid "Show earlier rounds"
+msgstr ""
 
 #: src/app/history/page.tsx
 msgid "Show episodes"
@@ -5139,6 +5390,11 @@ msgstr "Malé štítky pri každej verzii zobrazujúce jej vlastnosti z prepojen
 msgid "Smaller subtitles"
 msgstr "Menšie titulky"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Soap"
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Solid"
 msgstr "Nepriehľadný"
@@ -5198,6 +5454,16 @@ msgstr "Rýchlosť {shown}×"
 #: src/lib/input/actions.ts
 msgid "Speed up while held"
 msgstr "Zrýchlenie počas podržania"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Sport"
+msgstr ""
+
+#: src/app/sports/page.tsx
+#: src/components/shell/layout.tsx
+msgid "Sports"
+msgstr ""
 
 #: src/app/settings/apps.tsx
 msgid "Stable"
@@ -5397,6 +5663,11 @@ msgstr "Superrozlíšenie"
 msgid "Support AIOStreams"
 msgstr "Podporte AIOStreams"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Suspense"
+msgstr ""
+
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "Swipe across to seek"
 msgstr "Potiahnutie do strán na posun v čase"
@@ -5483,6 +5754,16 @@ msgstr "Tabuľka"
 #: src/app/settings/_components/css-items.tsx
 msgid "Taken down from the community site"
 msgstr "Odstránené zo stránky komunity"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Talk"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Talk Show"
+msgstr ""
 
 #: src/features/player/lock.tsx
 msgid "Tap to unlock"
@@ -5950,6 +6231,10 @@ msgstr "Táto položka sa nenašla"
 msgid "This link didn't start: {error}"
 msgstr "Tento odkaz sa nespustil: {error}"
 
+#: src/app/sports/result/page.tsx
+msgid "This match was not found."
+msgstr ""
+
 #: src/app/sign-in/page.tsx
 msgid "This profile has a PIN."
 msgstr "Tento profil má nastavený PIN."
@@ -6027,6 +6312,11 @@ msgstr "Boli príliš ďaleko od seba, než aby išlo o jednu vetu. Skúste inú
 msgid "Three days"
 msgstr "Tri dni"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Thriller"
+msgstr ""
+
 #: src/app/settings/interface.tsx
 msgid "Time format"
 msgstr "Formát času"
@@ -6061,10 +6351,12 @@ msgstr "Názvy, popisy a názvy verzií zostanú v jazyku, ktorý posiela server
 
 #: src/app/calendar/page.tsx
 #: src/app/live-tv/page.tsx
+#: src/app/sports/page.tsx
 msgid "Today"
 msgstr "Dnes"
 
 #: src/app/live-tv/page.tsx
+#: src/app/sports/page.tsx
 msgid "Tomorrow"
 msgstr "Zajtra"
 
@@ -6178,6 +6470,11 @@ msgstr "Zapne alebo vypne túto funkciu pre práve prehrávaný obsah."
 #: src/app/settings/interface.tsx
 msgid "TV layout"
 msgstr "Rozloženie pre TV"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "TV Movie"
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "Two weeks"
@@ -6487,6 +6784,16 @@ msgstr "Čaká sa na schválenie…"
 msgid "Waiting for peers to send…"
 msgstr "Čaká sa na údaje od peerov…"
 
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "War"
+msgstr ""
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "War & Politics"
+msgstr ""
+
 #: src/lib/streams/index.ts
 msgid "Wasted"
 msgstr "Zahodené"
@@ -6503,6 +6810,10 @@ msgstr "Pozerajte spolu"
 #: src/app/settings/account.tsx
 msgid "Watch as someone else on this configuration. A profile with a PIN needs it again after switching away."
 msgstr "Pozerajte ako iný profil v tejto konfigurácii. Profil s PIN kódom ho bude po prepnutí na iný profil vyžadovať znova."
+
+#: src/app/sports/result/page.tsx
+msgid "Watch highlights"
+msgstr ""
 
 #: src/app/settings/playback.tsx
 msgid "Watch parties"
@@ -6557,6 +6868,11 @@ msgstr "Pozerá sa: {name}, v čase {at}"
 #: src/app/settings/about.tsx
 msgid "Web app"
 msgstr "Webová aplikácia"
+
+#: src/lib/format.ts
+msgctxt "genre"
+msgid "Western"
+msgstr ""
 
 #: src/components/send-report.tsx
 msgid "What happened"
@@ -6753,6 +7069,10 @@ msgstr "Rok"
 #: src/lib/i18n.ts
 msgid "Yellow"
 msgstr "Žltá"
+
+#: src/app/sports/result/page.tsx
+msgid "Yellow cards"
+msgstr ""
 
 #: src/app/live-tv/page.tsx
 msgid "Yesterday"
