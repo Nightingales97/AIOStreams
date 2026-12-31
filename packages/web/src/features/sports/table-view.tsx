@@ -148,7 +148,9 @@ export function SportsTableView() {
                     </td>
                     <td className="px-2 py-2">
                       <div className="flex items-center gap-2">
-                        {row.slug && <FavouriteStar slug={row.slug} />}
+                        <span className="flex w-7 shrink-0 justify-center">
+                          {row.slug && <FavouriteStar slug={row.slug} />}
+                        </span>
                         {crest && (
                           <img
                             src={crest}
