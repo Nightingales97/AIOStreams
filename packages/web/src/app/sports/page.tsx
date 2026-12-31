@@ -192,7 +192,7 @@ function FixtureTile({ fixture, now }: { fixture: Fixture; now: number }) {
   const live = fixture.start <= now && now < fixture.end;
   const competition = COMPETITIONS[fixture.competition];
   const channels = channelsOf(fixture);
-  const { primary, label } = copiesOf(fixture);
+  const { label } = copiesOf(fixture);
   const others = channels.length - 1;
   const [chooserOpen, setChooserOpen] = React.useState(false);
   const background = fixture.competition === 'ucl' ? stadiumUcl : stadiumPl;
@@ -209,7 +209,7 @@ function FixtureTile({ fixture, now }: { fixture: Fixture; now: number }) {
           data-ui="fixture-tile"
           data-live={live || undefined}
           data-focus="own"
-          onClick={() => primary && picker.play(primary)}
+          onClick={() => setChooserOpen(true)}
           className="group relative block w-full min-w-0 text-start focus:outline-none"
         >
           <div
@@ -312,39 +312,21 @@ function FixtureTile({ fixture, now }: { fixture: Fixture; now: number }) {
           </div>
         </button>
 
-        {others > 0 ? (
-          <button
-            type="button"
-            data-ui="fixture-channels"
-            data-focus="own"
-            onClick={() => setChooserOpen(true)}
-            aria-label={t`Other channels showing this match`}
-            className="absolute z-[2] focus:outline-none"
-            style={{ top: '4.2cqw', right: '4.2cqw' }}
+        {label && (
+          <div
+            className="pointer-events-none absolute z-[2] flex max-w-[46%] items-center gap-1.5 truncate rounded-full border border-white/10 bg-black/55 font-medium text-white/80"
+            style={{
+              top: '4.2cqw',
+              right: '4.2cqw',
+              padding: '1.5cqw 2.4cqw',
+              fontSize: '2.1cqw',
+            }}
           >
-            <span
-              data-focus-frame
-              className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 font-medium text-white/80"
-              style={{ padding: '1.5cqw 2.4cqw', fontSize: '2.1cqw' }}
-            >
-              <span className="max-w-[34cqw] truncate">{label}</span>
+            <span className="max-w-[34cqw] truncate">{label}</span>
+            {others > 0 && (
               <span className="font-semibold text-white">+{others}</span>
-            </span>
-          </button>
-        ) : (
-          label && (
-            <div
-              className="pointer-events-none absolute max-w-[46%] truncate rounded-full border border-white/10 bg-black/55 font-medium text-white/80"
-              style={{
-                top: '4.2cqw',
-                right: '4.2cqw',
-                padding: '1.5cqw 2.4cqw',
-                fontSize: '2.1cqw',
-              }}
-            >
-              {label}
-            </div>
-          )
+            )}
+          </div>
         )}
       </div>
 
