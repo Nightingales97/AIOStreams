@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applyFinishedToStandings,
   buildLiveStandings,
   computeResultStandings,
   computeStandings,
@@ -362,5 +363,45 @@ describe('buildLiveStandings', () => {
       ['Arsenal', 0, undefined],
       ['Chelsea', 0, undefined],
     ]);
+  });
+});
+
+describe('applyFinishedToStandings', () => {
+  it('adds a just-finished result onto the base table with form', () => {
+    const base = computeResultStandings([
+      {
+        id: 'e1',
+        round: 1,
+        kickoff: 1,
+        home: { key: 'arsenal', slug: 'arsenal', name: 'Arsenal' },
+        away: { key: 'chelsea', slug: 'chelsea', name: 'Chelsea' },
+        homeScore: 1,
+        awayScore: 0,
+      },
+    ]);
+    const extra: ResultEvent = {
+      id: 'e2',
+      round: 2,
+      kickoff: 5,
+      home: { key: 'chelsea', slug: 'chelsea', name: 'Chelsea' },
+      away: { key: 'liverpool', slug: 'liverpool', name: 'Liverpool' },
+      homeScore: 2,
+      awayScore: 0,
+    };
+    const rows = applyFinishedToStandings(base, [extra]);
+    expect(
+      rows.map((r) => [
+        r.name,
+        r.played,
+        r.points,
+        r.goalDifference,
+        r.form.join(''),
+      ])
+    ).toEqual([
+      ['Chelsea', 2, 3, 1, 'LW'],
+      ['Arsenal', 1, 3, 1, 'W'],
+      ['Liverpool', 1, 0, -2, 'L'],
+    ]);
+    expect(applyFinishedToStandings(base, [])).toBe(base);
   });
 });

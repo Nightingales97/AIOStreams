@@ -207,13 +207,14 @@ export async function fetchLatestRound(
 export async function fetchRoundResults(
   league: ResultLeague,
   round: number,
-  season?: string
+  season?: string,
+  ttlMs = 30 * 60_000
 ): Promise<ResultEvent[]> {
   const s = season ?? '';
   const body = await cachedJson(
     `round:${league.id}:${round}:${s}`,
     `${API}/eventsround.php?id=${league.apiId}&r=${round}&s=${encodeURIComponent(s)}`,
-    30 * 60_000,
+    ttlMs,
     (value) => value
   );
   return eventsOf(body)
@@ -571,7 +572,7 @@ export async function fetchUclStandings(): Promise<ResultStandingRow[]> {
   // the July/August qualifiers, so those months are left out.
   const lastRound = Math.min(Math.max(latest?.round ?? 8, 1), 8);
   for (let round = 1; round <= lastRound; round++) {
-    const events = await fetchRoundResults(league, round, season);
+    const events = await fetchRoundResults(league, round, season, 5 * 60_000);
     for (const event of events) {
       const month = new Date(event.kickoff).getUTCMonth();
       if (month === 6 || month === 7) continue;
@@ -596,6 +597,128 @@ export async function fetchFootballMatch(
         match.awayKey === result.away.key
     ) ?? null
   );
+}
+
+/** Adds further finished results (TheSportsDB) onto an existing table. */
+export function applyFinishedToStandings(
+  base: ResultStandingRow[],
+  results: ResultEvent[]
+): ResultStandingRow[] {
+  if (results.length === 0) return base;
+  const table = new Map(
+    base.map((row) => [row.key, { ...row, form: [...row.form] }])
+  );
+  const ensure = (team: ResultTeam): ResultStandingRow => {
+    let row = table.get(team.key);
+    if (!row) {
+      row = {
+        key: team.key,
+        slug: team.slug,
+        name: team.name,
+        ...(team.badge ? { badge: team.badge } : {}),
+        played: 0,
+        won: 0,
+        drawn: 0,
+        lost: 0,
+        goalsFor: 0,
+        goalsAgainst: 0,
+        goalDifference: 0,
+        points: 0,
+        form: [],
+      };
+      table.set(team.key, row);
+    }
+    return row;
+  };
+  for (const result of [...results].sort((a, b) => a.kickoff - b.kickoff)) {
+    const home = ensure(result.home);
+    const away = ensure(result.away);
+    home.played++;
+    away.played++;
+    home.goalsFor += result.homeScore;
+    home.goalsAgainst += result.awayScore;
+    away.goalsFor += result.awayScore;
+    away.goalsAgainst += result.homeScore;
+    if (result.homeScore > result.awayScore) {
+      home.won++;
+      home.points += 3;
+      home.form.push('W');
+      away.lost++;
+      away.form.push('L');
+    } else if (result.homeScore < result.awayScore) {
+      away.won++;
+      away.points += 3;
+      away.form.push('W');
+      home.lost++;
+      home.form.push('L');
+    } else {
+      home.drawn++;
+      away.drawn++;
+      home.points++;
+      away.points++;
+      home.form.push('D');
+      away.form.push('D');
+    }
+    home.goalDifference = home.goalsFor - home.goalsAgainst;
+    away.goalDifference = away.goalsFor - away.goalsAgainst;
+  }
+  return [...table.values()]
+    .map((row) => ({ ...row, form: row.form.slice(-5) }))
+    .sort(
+      (a, b) =>
+        b.points - a.points ||
+        b.goalDifference - a.goalDifference ||
+        b.goalsFor - a.goalsFor ||
+        a.name.localeCompare(b.name)
+    );
+}
+
+/**
+ * The Premier League table: the daily football-data.co.uk season, plus any
+ * just-finished TheSportsDB results that file does not carry yet.
+ */
+export async function fetchPremierLeagueStandings(): Promise<
+  ResultStandingRow[]
+> {
+  const league = RESULT_LEAGUES[0];
+  const code = seasonCode(Date.now());
+  const matches = await fetchFootballSeason(code);
+  const rows: ResultStandingRow[] = computeStandings(matches).map((row) => ({
+    ...row,
+    key: row.slug,
+    badge: undefined,
+  }));
+  const known = new Set(
+    matches.map((match) => `${match.date}|${match.homeKey}|${match.awayKey}`)
+  );
+  const extras: ResultEvent[] = [];
+  try {
+    const latest = await fetchLatestRound(league);
+    if (latest) {
+      const rounds = [latest.round, latest.round - 1].filter(
+        (round) => round > 0
+      );
+      for (const round of rounds) {
+        const events = await fetchRoundResults(
+          league,
+          round,
+          latest.season,
+          5 * 60_000
+        );
+        for (const event of events) {
+          if (!event.home.slug || !event.away.slug) continue;
+          const day = new Date(event.kickoff).toISOString().slice(0, 10);
+          const signature = `${day}|${event.home.key}|${event.away.key}`;
+          if (known.has(signature)) continue;
+          known.add(signature);
+          extras.push(event);
+        }
+      }
+    }
+  } catch {
+    // Keep the CSV-only table when TheSportsDB cannot be reached.
+  }
+  return applyFinishedToStandings(rows, extras);
 }
 
 export interface LiveMatch {

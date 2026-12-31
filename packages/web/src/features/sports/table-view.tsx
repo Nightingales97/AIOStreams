@@ -8,9 +8,8 @@ import { FavouriteStar } from './favourite-button';
 import { useFavourites } from './favourites';
 import {
   buildLiveStandings,
-  computeStandings,
-  fetchFootballSeason,
   fetchLiveMatches,
+  fetchPremierLeagueStandings,
   fetchUclStandings,
   RESULT_LEAGUES,
   seasonCode,
@@ -33,15 +32,17 @@ export function SportsTableView() {
   const [league, setLeague] = React.useState<'pl' | 'ucl'>('pl');
   const code = seasonCode(Date.now());
   const season = useQuery({
-    queryKey: ['sports-football-season', code],
-    queryFn: () => fetchFootballSeason(code),
-    staleTime: 30 * 60_000,
+    queryKey: ['sports-premier-league-table', code],
+    queryFn: () => fetchPremierLeagueStandings(),
+    staleTime: 5 * 60_000,
+    refetchInterval: 5 * 60_000,
     enabled: league === 'pl',
   });
   const ucl = useQuery({
     queryKey: ['sports-ucl-table'],
     queryFn: () => fetchUclStandings(),
-    staleTime: 30 * 60_000,
+    staleTime: 5 * 60_000,
+    refetchInterval: 5 * 60_000,
     enabled: league === 'ucl',
   });
   const live = useQuery({
@@ -52,17 +53,8 @@ export function SportsTableView() {
   });
   const favourites = useFavourites();
 
-  const plBase = React.useMemo<ResultStandingRow[]>(
-    () =>
-      computeStandings(season.data ?? []).map((row) => ({
-        ...row,
-        key: row.slug,
-        badge: undefined,
-      })),
-    [season.data]
-  );
   const base: ResultStandingRow[] =
-    league === 'pl' ? plBase : (ucl.data ?? []);
+    league === 'pl' ? (season.data ?? []) : (ucl.data ?? []);
   const leagueId =
     league === 'pl' ? RESULT_LEAGUES[0].apiId : RESULT_LEAGUES[1].apiId;
   const liveForLeague = React.useMemo(
