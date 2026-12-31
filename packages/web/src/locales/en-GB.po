@@ -1143,6 +1143,14 @@ msgstr "Casual"
 msgid "Catalog"
 msgstr "Catalog"
 
+#: src/features/sports/table-view.tsx
+msgid "Champions League"
+msgstr "Champions League"
+
+#: src/features/sports/table-view.tsx
+msgid "Champions League table"
+msgstr "Champions League table"
+
 #: src/app/settings/downloads.tsx
 msgid "Change"
 msgstr "Change"
@@ -2322,6 +2330,10 @@ msgstr "From the cache"
 #: src/features/versions/version-list.tsx
 msgid "From the start"
 msgstr "From the start"
+
+#: src/features/sports/table-view.tsx
+msgid "From TheSportsDB results — tap a star to follow a team."
+msgstr "From TheSportsDB results — tap a star to follow a team."
 
 #: src/app/settings/theme.tsx
 msgid "Frosted glass"
@@ -4338,6 +4350,10 @@ msgstr "Posters and grids"
 #: src/app/settings/cache.tsx
 msgid "Posters, backdrops, logos and photos."
 msgstr "Posters, backdrops, logos and photos."
+
+#: src/features/sports/table-view.tsx
+msgid "Premier League"
+msgstr "Premier League"
 
 #: src/app/sports/page.tsx
 msgid "Premier League · Champions League"

@@ -2,12 +2,14 @@ import { t } from '@lingui/core/macro';
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { cn } from '@aiostreams/ui/core/styling';
+import { PillTabs } from '@/components/pill-tabs';
 import { CREST_URLS } from './crests';
 import { FavouriteStar } from './favourite-button';
 import { useFavourites } from './favourites';
 import {
   computeStandings,
   fetchFootballSeason,
+  fetchUclStandings,
   seasonCode,
 } from './results';
 
@@ -19,34 +21,82 @@ const formClass: Record<string, string> = {
   L: 'bg-red-500/25 text-red-300',
 };
 
-/** The Premier League table, worked out from the published football-data season. */
+interface TableRow {
+  key: string;
+  slug: string | null;
+  name: string;
+  badge?: string;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+  points: number;
+  form: ('W' | 'D' | 'L')[];
+}
+
+/** The Premier League and Champions League tables, swappable above the table. */
 export function SportsTableView() {
+  const [league, setLeague] = React.useState<'pl' | 'ucl'>('pl');
   const code = seasonCode(Date.now());
   const season = useQuery({
     queryKey: ['sports-football-season', code],
     queryFn: () => fetchFootballSeason(code),
     staleTime: 30 * 60_000,
+    enabled: league === 'pl',
   });
-  const rows = React.useMemo(
-    () => computeStandings(season.data ?? []),
+  const ucl = useQuery({
+    queryKey: ['sports-ucl-table'],
+    queryFn: () => fetchUclStandings(),
+    staleTime: 30 * 60_000,
+    enabled: league === 'ucl',
+  });
+  const favourites = useFavourites();
+
+  const plRows = React.useMemo<TableRow[]>(
+    () =>
+      computeStandings(season.data ?? []).map((row) => ({
+        ...row,
+        key: row.slug,
+        badge: undefined,
+      })),
     [season.data]
   );
-  const favourites = useFavourites();
+  const rows: TableRow[] =
+    league === 'pl' ? plRows : ((ucl.data ?? []) as TableRow[]);
+  const loading = league === 'pl' ? season.isPending : ucl.isPending;
+  const failed = league === 'pl' ? season.isError : ucl.isError;
 
   return (
     <div data-ui="sports-table" className="space-y-4">
-      <h2 className="text-lg font-bold">{t`Premier League table`}</h2>
-      {season.isPending && (
+      <PillTabs
+        pick="press"
+        name="sports-table-league"
+        options={[
+          { value: 'pl' as const, label: t`Premier League` },
+          { value: 'ucl' as const, label: t`Champions League` },
+        ]}
+        value={league}
+        onChange={setLeague}
+      />
+      <h2 className="text-lg font-bold">
+        {league === 'pl'
+          ? t`Premier League table`
+          : t`Champions League table`}
+      </h2>
+      {loading && (
         <div className="space-y-2">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <div key={i} className="h-10 animate-pulse rounded-xl bg-white/5" />
           ))}
         </div>
       )}
-      {season.isError && (
+      {!loading && failed && (
         <p className="text-sm text-[--muted]">{t`Could not load the table.`}</p>
       )}
-      {season.data && rows.length === 0 && (
+      {!loading && !failed && rows.length === 0 && (
         <p className="text-sm text-[--muted]">{t`No table data yet.`}</p>
       )}
       {rows.length > 0 && (
@@ -81,11 +131,11 @@ export function SportsTableView() {
             </thead>
             <tbody>
               {rows.map((row, index) => {
-                const mine = favourites.includes(row.slug);
-                const crest = CREST_URLS[row.slug];
+                const mine = !!row.slug && favourites.includes(row.slug);
+                const crest = row.slug ? CREST_URLS[row.slug] : row.badge;
                 return (
                   <tr
-                    key={row.slug}
+                    key={row.key}
                     data-ui="table-row"
                     data-favourite={mine || undefined}
                     className={cn(
@@ -98,7 +148,7 @@ export function SportsTableView() {
                     </td>
                     <td className="px-2 py-2">
                       <div className="flex items-center gap-2">
-                        <FavouriteStar slug={row.slug} />
+                        {row.slug && <FavouriteStar slug={row.slug} />}
                         {crest && (
                           <img
                             src={crest}
@@ -158,7 +208,9 @@ export function SportsTableView() {
         </div>
       )}
       <p className="text-xs text-[--muted]">
-        {t`From football-data.co.uk — tap a star to follow a team.`}
+        {league === 'pl'
+          ? t`From football-data.co.uk — tap a star to follow a team.`
+          : t`From TheSportsDB results — tap a star to follow a team.`}
       </p>
     </div>
   );

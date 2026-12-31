@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  computeResultStandings,
   computeStandings,
   parseFootballData,
   parseResultEvent,
   parseStatRows,
   seasonCode,
+  type ResultEvent,
 } from './results';
 
 describe('parseResultEvent', () => {
@@ -216,5 +218,48 @@ describe('computeStandings', () => {
       ['arsenal', 1, 3],
       ['chelsea', 1, 0],
     ]);
+  });
+});
+
+describe('computeResultStandings', () => {
+  const team = (key: string, slug: string | null, name: string) => ({
+    key,
+    slug,
+    name,
+    ...(slug ? {} : { badge: `https://badge/${key}` }),
+  });
+  const event = (
+    kickoff: number,
+    home: ReturnType<typeof team>,
+    away: ReturnType<typeof team>,
+    homeScore: number,
+    awayScore: number
+  ): ResultEvent => ({
+    id: String(kickoff),
+    round: 1,
+    kickoff,
+    home,
+    away,
+    homeScore,
+    awayScore,
+  });
+
+  it('builds an ordered table and keeps badges for unknown clubs', () => {
+    const madrid = team('realmadrid', 'realmadrid', 'Real Madrid');
+    const arsenal = team('arsenal', 'arsenal', 'Arsenal');
+    const lazio = team('lazio', 'lazio', 'Lazio');
+    const rows = computeResultStandings([
+      event(Date.parse('2026-09-16T19:00:00Z'), madrid, arsenal, 2, 1),
+      event(Date.parse('2026-09-30T19:00:00Z'), arsenal, lazio, 3, 0),
+      event(Date.parse('2026-10-21T19:00:00Z'), madrid, lazio, 1, 1),
+    ]);
+    expect(rows.map((r) => [r.name, r.played, r.points, r.goalDifference])).toEqual([
+      ['Real Madrid', 2, 4, 1],
+      ['Arsenal', 2, 3, 2],
+      ['Lazio', 2, 1, -3],
+    ]);
+    expect(rows[0].form).toEqual(['W', 'D']);
+    expect(rows[1].form).toEqual(['L', 'W']);
+    expect(rows[2].form).toEqual(['L', 'D']);
   });
 });

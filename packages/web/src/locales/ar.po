@@ -1163,6 +1163,14 @@ msgstr "عادي"
 msgid "Catalog"
 msgstr "الكتالوج"
 
+#: src/features/sports/table-view.tsx
+msgid "Champions League"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Champions League table"
+msgstr ""
+
 #: src/app/settings/downloads.tsx
 msgid "Change"
 msgstr "تغيير"
@@ -2358,6 +2366,10 @@ msgstr "من البداية"
 #: src/features/versions/version-list.tsx
 msgid "From the start"
 msgstr "من البداية"
+
+#: src/features/sports/table-view.tsx
+msgid "From TheSportsDB results — tap a star to follow a team."
+msgstr ""
 
 #: src/app/settings/theme.tsx
 msgid "Frosted glass"
@@ -4406,6 +4418,10 @@ msgstr "الرئيسية والشبكات"
 #: src/app/settings/cache.tsx
 msgid "Posters, backdrops, logos and photos."
 msgstr "الملصقات والخلفيات والشعارات والصور."
+
+#: src/features/sports/table-view.tsx
+msgid "Premier League"
+msgstr ""
 
 #: src/app/sports/page.tsx
 msgid "Premier League · Champions League"

@@ -1169,6 +1169,14 @@ msgstr "休闲"
 msgid "Catalog"
 msgstr "目录"
 
+#: src/features/sports/table-view.tsx
+msgid "Champions League"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Champions League table"
+msgstr ""
+
 #: src/app/settings/downloads.tsx
 msgid "Change"
 msgstr "更改"
@@ -2375,6 +2383,10 @@ msgstr "从头开始"
 #: src/features/versions/version-list.tsx
 msgid "From the start"
 msgstr "从头开始"
+
+#: src/features/sports/table-view.tsx
+msgid "From TheSportsDB results — tap a star to follow a team."
+msgstr ""
 
 #: src/app/settings/theme.tsx
 msgid "Frosted glass"
@@ -4441,6 +4453,10 @@ msgstr "首页与网格"
 #: src/app/settings/cache.tsx
 msgid "Posters, backdrops, logos and photos."
 msgstr "海报、背景图、标志和照片。"
+
+#: src/features/sports/table-view.tsx
+msgid "Premier League"
+msgstr ""
 
 #: src/app/sports/page.tsx
 msgid "Premier League · Champions League"

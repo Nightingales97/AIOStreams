@@ -471,6 +471,116 @@ export function computeStandings(matches: FootballMatch[]): StandingRow[] {
     );
 }
 
+export interface ResultStandingRow {
+  key: string;
+  slug: string | null;
+  name: string;
+  badge?: string;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+  points: number;
+  /** The last five results, oldest first. */
+  form: ('W' | 'D' | 'L')[];
+}
+
+/** A league table worked out from finished TheSportsDB events. */
+export function computeResultStandings(
+  results: ResultEvent[]
+): ResultStandingRow[] {
+  const table = new Map<string, ResultStandingRow>();
+  const entry = (team: ResultTeam): ResultStandingRow => {
+    let row = table.get(team.key);
+    if (!row) {
+      row = {
+        key: team.key,
+        slug: team.slug,
+        name: team.name,
+        ...(team.badge ? { badge: team.badge } : {}),
+        played: 0,
+        won: 0,
+        drawn: 0,
+        lost: 0,
+        goalsFor: 0,
+        goalsAgainst: 0,
+        goalDifference: 0,
+        points: 0,
+        form: [],
+      };
+      table.set(team.key, row);
+    }
+    return row;
+  };
+  const ordered = [...results].sort((a, b) => a.kickoff - b.kickoff);
+  for (const result of ordered) {
+    const home = entry(result.home);
+    const away = entry(result.away);
+    home.played++;
+    away.played++;
+    home.goalsFor += result.homeScore;
+    home.goalsAgainst += result.awayScore;
+    away.goalsFor += result.awayScore;
+    away.goalsAgainst += result.homeScore;
+    if (result.homeScore > result.awayScore) {
+      home.won++;
+      home.points += 3;
+      home.form.push('W');
+      away.lost++;
+      away.form.push('L');
+    } else if (result.homeScore < result.awayScore) {
+      away.won++;
+      away.points += 3;
+      away.form.push('W');
+      home.lost++;
+      home.form.push('L');
+    } else {
+      home.drawn++;
+      away.drawn++;
+      home.points++;
+      away.points++;
+      home.form.push('D');
+      away.form.push('D');
+    }
+    home.goalDifference = home.goalsFor - home.goalsAgainst;
+    away.goalDifference = away.goalsFor - away.goalsAgainst;
+  }
+  return [...table.values()]
+    .map((row) => ({ ...row, form: row.form.slice(-5) }))
+    .sort(
+      (a, b) =>
+        b.points - a.points ||
+        b.goalDifference - a.goalDifference ||
+        b.goalsFor - a.goalsFor ||
+        a.name.localeCompare(b.name)
+    );
+}
+
+/** The 36-team Champions League league phase table from TheSportsDB results. */
+export async function fetchUclStandings(): Promise<ResultStandingRow[]> {
+  const league = RESULT_LEAGUES[1];
+  const latest = await fetchLatestRound(league).catch(() => null);
+  const year = new Date().getFullYear();
+  const start = new Date().getMonth() >= 6 ? year : year - 1;
+  const season = latest?.season ?? `${start}-${start + 1}`;
+  const results: ResultEvent[] = [];
+  // TheSportsDB numbers league-phase matchdays 1–8, but rounds 1–3 also carry
+  // the July/August qualifiers, so those months are left out.
+  const lastRound = Math.min(Math.max(latest?.round ?? 8, 1), 8);
+  for (let round = 1; round <= lastRound; round++) {
+    const events = await fetchRoundResults(league, round, season);
+    for (const event of events) {
+      const month = new Date(event.kickoff).getUTCMonth();
+      if (month === 6 || month === 7) continue;
+      results.push(event);
+    }
+  }
+  return computeResultStandings(results);
+}
+
 /** The football-data.co.uk stats for a finished match, when they are out yet. */
 export async function fetchFootballMatch(
   result: ResultEvent

@@ -1169,6 +1169,14 @@ msgstr "Normal"
 msgid "Catalog"
 msgstr "Katalog"
 
+#: src/features/sports/table-view.tsx
+msgid "Champions League"
+msgstr ""
+
+#: src/features/sports/table-view.tsx
+msgid "Champions League table"
+msgstr ""
+
 #: src/app/settings/downloads.tsx
 msgid "Change"
 msgstr "Değiştir"
@@ -2374,6 +2382,10 @@ msgstr "Baştan"
 #: src/features/versions/version-list.tsx
 msgid "From the start"
 msgstr "Baştan"
+
+#: src/features/sports/table-view.tsx
+msgid "From TheSportsDB results — tap a star to follow a team."
+msgstr ""
 
 #: src/app/settings/theme.tsx
 msgid "Frosted glass"
@@ -4440,6 +4452,10 @@ msgstr "Ana sayfa ve ızgaralar"
 #: src/app/settings/cache.tsx
 msgid "Posters, backdrops, logos and photos."
 msgstr "Afişler, arka plan görselleri, logolar ve fotoğraflar."
+
+#: src/features/sports/table-view.tsx
+msgid "Premier League"
+msgstr ""
 
 #: src/app/sports/page.tsx
 msgid "Premier League · Champions League"
