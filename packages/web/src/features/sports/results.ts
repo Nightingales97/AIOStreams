@@ -806,6 +806,18 @@ function liveTeam(name: string, badge: string | undefined): ResultTeam {
   };
 }
 
+const IN_PLAY_STATUS = new Set([
+  '1H',
+  'HT',
+  '2H',
+  'ET',
+  'BT',
+  'P',
+  'PEN',
+  'LIVE',
+  'OT',
+]);
+
 /** Currently playing matches from TheSportsDB's undocumented live feed. */
 export function parseLiveScores(body: unknown): LiveMatch[] {
   const rows = (body as { livescore?: unknown } | null)?.livescore;
@@ -841,7 +853,11 @@ export function parseLiveScores(body: unknown): LiveMatch[] {
           ? rawMinute.trim()
           : undefined;
     const status =
-      typeof raw.strStatus === 'string' ? raw.strStatus : undefined;
+      typeof raw.strStatus === 'string'
+        ? raw.strStatus.trim().toUpperCase()
+        : undefined;
+    // The feed also keeps finished games (FT) from earlier in the day.
+    if (!status || !IN_PLAY_STATUS.has(status)) continue;
     const id =
       typeof raw.idEvent === 'string'
         ? raw.idEvent
