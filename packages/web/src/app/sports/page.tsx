@@ -25,7 +25,7 @@ import {
 } from '@/features/sports/fixtures';
 import { CREST_URLS } from '@/features/sports/crests';
 import { useFavourites } from '@/features/sports/favourites';
-import { fetchOfficialFixtures } from '@/features/sports/results';
+import { fetchOfficialFixtures, fetchLiveMatches } from '@/features/sports/results';
 import { SportsResultsView } from '@/features/sports/results-view';
 import { SportsTableView } from '@/features/sports/table-view';
 import { cn } from '@aiostreams/ui/core/styling';
@@ -196,10 +196,12 @@ function FixtureTile({
   fixture,
   now,
   favourite,
+  liveScore,
 }: {
   fixture: Fixture;
   now: number;
   favourite?: boolean;
+  liveScore?: { home: number; away: number; minute?: string };
 }) {
   const picker = useVersionPicker();
   const live = fixture.start <= now && now < fixture.end;
@@ -213,6 +215,12 @@ function FixtureTile({
   const size = [teamSize(home.name), teamSize(away.name)].sort(
     (a, b) => parseFloat(a) - parseFloat(b)
   )[0];
+
+  const minuteLabel = liveScore?.minute
+    ? /^\d+$/.test(liveScore.minute)
+      ? `${liveScore.minute}'`
+      : liveScore.minute
+    : undefined;
 
   return (
     <>
@@ -266,6 +274,9 @@ function FixtureTile({
             <>
               <span className="inline-block animate-pulse rounded-full bg-white" style={{ width: '1.8cqw', height: '1.8cqw' }} />
               {t`Live`}
+              {minuteLabel && (
+                <span className="font-semibold tabular-nums">{minuteLabel}</span>
+              )}
             </>
           ) : (
             `${dayName(fixture.start, now)} ${timeFormat.format(fixture.start)}`
@@ -302,6 +313,21 @@ function FixtureTile({
             >
               {away.name}
             </div>
+            {live && liveScore && (
+              <div
+                data-ui="fixture-live-score"
+                className="font-black leading-none tabular-nums text-white"
+                style={{
+                  fontSize: '4.6cqw',
+                  marginTop: '1.1cqw',
+                  textShadow: '0 2px 14px rgba(0,0,0,.75)',
+                }}
+              >
+                {liveScore.home}
+                <span className="mx-[1.2cqw] font-bold text-white/45">–</span>
+                {liveScore.away}
+              </div>
+            )}
           </div>
           <Crest team={away} />
         </div>
@@ -442,6 +468,35 @@ function SportsFixtures() {
     queryFn: fetchOfficialFixtures,
     staleTime: 10 * 60_000,
   });
+  const liveScores = useQuery({
+    queryKey: ['sports-live-scores'],
+    queryFn: fetchLiveMatches,
+    staleTime: 15_000,
+    refetchInterval: 30_000,
+  });
+  const liveByFixture = React.useMemo(() => {
+    const map = new Map<
+      string,
+      { home: number; away: number; minute?: string }
+    >();
+    const leagueOf: Record<string, string> = { '4328': 'pl', '4480': 'ucl' };
+    for (const match of liveScores.data ?? []) {
+      const competition = leagueOf[match.leagueId];
+      if (!competition) continue;
+      const minute = match.minute ? { minute: match.minute } : {};
+      map.set(`${competition}|${match.homeKey}|${match.awayKey}`, {
+        home: match.homeScore,
+        away: match.awayScore,
+        ...minute,
+      });
+      map.set(`${competition}|${match.awayKey}|${match.homeKey}`, {
+        home: match.awayScore,
+        away: match.homeScore,
+        ...minute,
+      });
+    }
+    return map;
+  }, [liveScores.data]);
 
   const rawFixtures = React.useMemo(
     () => buildFixtures(programmes.data ?? new Map(), byId),
@@ -514,6 +569,9 @@ function SportsFixtures() {
                     fixture={fixture}
                     now={now}
                     favourite={mine(fixture)}
+                    liveScore={liveByFixture.get(
+                      `${fixture.competition}|${fixture.home.key}|${fixture.away.key}`
+                    )}
                   />
                 ))}
               </div>
