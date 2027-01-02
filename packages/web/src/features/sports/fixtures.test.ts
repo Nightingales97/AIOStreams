@@ -7,6 +7,7 @@ import {
   channelsOf,
   copiesOf,
   parseFixture,
+  snapFixturesToOfficial,
 } from './fixtures';
 
 const START = '2027-01-01T20:00:00.000Z';
@@ -242,5 +243,105 @@ describe('buildFixtures', () => {
       Date.parse('2027-01-02T11:00:00.000Z'),
       Date.parse('2027-01-03T20:00:00.000Z'),
     ]);
+  });
+});
+
+describe('event channel titles', () => {
+  it('reads competition-first titles with no Live word', () => {
+    expect(
+      parseFixture(programme('English Premier League Liverpool vs Coventry City', 4))
+    ).toMatchObject({
+      competition: 'pl',
+      home: { key: 'liverpool', name: 'Liverpool' },
+      away: { key: 'coventry', name: 'Coventry City' },
+    });
+    expect(
+      parseFixture(
+        programme('English Premier League (4K) Brighton & Hove Albion vs Manchester United', 4)
+      )
+    ).toMatchObject({
+      competition: 'pl',
+      home: { key: 'brighton' },
+      away: { key: 'manutd' },
+    });
+    expect(
+      parseFixture(programme('UEFA Champions League Real Madrid vs Arsenal', 4))
+    ).toMatchObject({
+      competition: 'ucl',
+      home: { key: 'realmadrid' },
+      away: { key: 'arsenal' },
+    });
+  });
+
+  it('still rejects a colon-titled replay and women’s games', () => {
+    expect(parseFixture(programme('UCL: Arsenal v Real Madrid', 2))).toBeNull();
+    expect(
+      parseFixture(programme('English Premier League Women Chelsea vs Arsenal', 4))
+    ).toBeNull();
+  });
+});
+
+describe('snapFixturesToOfficial', () => {
+  it('moves event-channel fixtures to the real kickoff and merges copies', () => {
+    const channels = new Map([
+      ['m1', channel('m1', 'MonoMAX 07', '500', ['MonoMAX'])],
+      ['p1', channel('p1', 'Premier Sports 1 FHD', '268', ['Sports'])],
+    ]);
+    const schedules = new Map([
+      [
+        'm1',
+        [
+          programme(
+            'English Premier League Arsenal vs Ipswich Town',
+            4,
+            '2027-01-02T18:20:00.000Z'
+          ),
+        ],
+      ],
+      [
+        'p1',
+        [
+          programme(
+            'Live Premier League: Arsenal v Ipswich',
+            2.083,
+            '2027-01-02T15:00:00.000Z'
+          ),
+        ],
+      ],
+    ]);
+    const raw = buildFixtures(schedules, channels);
+    expect(raw).toHaveLength(2);
+    const kickoff = Date.parse('2027-01-02T15:00:00.000Z');
+    const snapped = snapFixturesToOfficial(raw, [
+      { competition: 'pl', homeKey: 'arsenal', awayKey: 'ipswich', kickoff },
+    ]);
+    expect(snapped).toHaveLength(1);
+    expect(snapped[0].start).toBe(kickoff);
+    expect(snapped[0].end).toBe(kickoff + 115 * 60_000);
+    expect(copiesOf(snapped[0]).label).toBe('Premier Sports 1');
+    expect(snapped[0].channels.map((c) => c.channel.Name)).toEqual([
+      'Premier Sports 1 FHD',
+      'MonoMAX 07',
+    ]);
+  });
+
+  it('leaves fixtures alone with no official schedule', () => {
+    const channels = new Map([
+      ['m1', channel('m1', 'MonoMAX 07', '500', ['MonoMAX'])],
+    ]);
+    const schedules = new Map([
+      [
+        'm1',
+        [
+          programme(
+            'English Premier League Arsenal vs Ipswich Town',
+            4,
+            '2027-01-02T18:20:00.000Z'
+          ),
+        ],
+      ],
+    ]);
+    const raw = buildFixtures(schedules, channels);
+    expect(snapFixturesToOfficial(raw, [])).toBe(raw);
   });
 });

@@ -4,6 +4,7 @@
  * key allows only a few requests at a time.
  */
 import { storage } from '../../lib/storage';
+import type { OfficialFixture } from './fixtures';
 import { TEAMS, slugForName, teamKey } from './team-data';
 
 const API = 'https://www.thesportsdb.com/api/v1/json/123';
@@ -204,23 +205,79 @@ export async function fetchLatestRound(
   return { round, ...(season ? { season } : {}) };
 }
 
+async function fetchRoundBody(
+  league: ResultLeague,
+  round: number,
+  season: string | undefined,
+  ttlMs: number
+): Promise<unknown> {
+  const s = season ?? '';
+  return cachedJson(
+    `round:${league.id}:${round}:${s}`,
+    `${API}/eventsround.php?id=${league.apiId}&r=${round}&s=${encodeURIComponent(s)}`,
+    ttlMs,
+    (value) => value
+  );
+}
+
 export async function fetchRoundResults(
   league: ResultLeague,
   round: number,
   season?: string,
   ttlMs = 30 * 60_000
 ): Promise<ResultEvent[]> {
-  const s = season ?? '';
-  const body = await cachedJson(
-    `round:${league.id}:${round}:${s}`,
-    `${API}/eventsround.php?id=${league.apiId}&r=${round}&s=${encodeURIComponent(s)}`,
-    ttlMs,
-    (value) => value
-  );
+  const body = await fetchRoundBody(league, round, season, ttlMs);
   return eventsOf(body)
     .map(parseResultEvent)
     .filter((e): e is ResultEvent => !!e)
     .sort((a, b) => a.kickoff - b.kickoff);
+}
+
+/**
+ * The current and next round of both leagues with their real kickoffs, so
+ * guide fixtures from event channels can be given the right time.
+ */
+export async function fetchOfficialFixtures(): Promise<OfficialFixture[]> {
+  const out: OfficialFixture[] = [];
+  for (const league of RESULT_LEAGUES) {
+    let latest: { round: number; season?: string } | null = null;
+    try {
+      latest = await fetchLatestRound(league);
+    } catch {
+      continue;
+    }
+    if (!latest) continue;
+    const rounds = [latest.round, latest.round + 1].filter(
+      (round) => round > 0 && (league.id !== 'ucl' || round <= 8)
+    );
+    for (const round of rounds) {
+      try {
+        const body = await fetchRoundBody(
+          league,
+          round,
+          latest.season,
+          10 * 60_000
+        );
+        for (const raw of eventsOf(body)) {
+          const homeName = str(raw, 'strHomeTeam');
+          const awayName = str(raw, 'strAwayTeam');
+          const kickoff = parseKickoff(raw);
+          if (!homeName || !awayName || !Number.isFinite(kickoff)) continue;
+          const home = teamOf(homeName, str(raw, 'strHomeTeamBadge'));
+          const away = teamOf(awayName, str(raw, 'strAwayTeamBadge'));
+          out.push({
+            competition: league.id,
+            homeKey: home.key,
+            awayKey: away.key,
+            kickoff,
+          });
+        }
+      } catch {
+        // A failed round leaves those guide times as they are.
+      }
+    }
+  }
+  return out;
 }
 
 export async function fetchResultEvent(

@@ -18,7 +18,13 @@ export const COMPETITIONS: Record<CompetitionId, Competition> = {
 };
 
 /** The guide's channel groups that carry these competitions. */
-export const SPORTS_GROUPS = ['Sky Sports', 'TNT Sports', 'Sports'];
+export const SPORTS_GROUPS = [
+  'Sky Sports',
+  'TNT Sports',
+  'Sports',
+  'MonoMAX',
+  'UCL Events',
+];
 
 export interface FixtureTeam {
   /** Slug of a known club, or a plain key for one the tables do not know. */
@@ -55,6 +61,14 @@ export interface Fixture extends ParsedFixture {
   channels: FixtureChannel[];
 }
 
+/** A fixture's real kickoff, from the league schedule rather than the guide. */
+export interface OfficialFixture {
+  competition: CompetitionId;
+  homeKey: string;
+  awayKey: string;
+  kickoff: number;
+}
+
 /** Shorter than this is highlights, a preview or a wrap-up, not the match. */
 const MIN_MATCH_MS = 90 * 60_000;
 
@@ -79,6 +93,12 @@ const OTHER_COMPETITION =
   /\b(efl|championship|league\s+(?:one|two)|spfl|scottish|fa\s+cup|carabao|league\s+cup|nations\s+league|friendly|nfl|nba|mlb|nhl|rugby|cricket|darts|snooker|racing|tennis|golf|boxing|ufc|mma|netball|basketball|hockey|handball|volleyball|badminton)\b/i;
 
 const TEAM_SEPARATOR = /\s+(?:v|vs\.?|@)\s+/i;
+
+/** Event-channel titles name the competition first, with no "Live" tag. */
+const EVENT_PREFIX =
+  /^((?:english\s+)?premier\s+league|epl|(?:uefa\s+)?champions\s+league|ucl)\b(?:\s*\([^)]*\))?\s*/i;
+
+const EVENT_SEPARATOR = /\s+(?:vs\.?|v|@|–|-)\s+/i;
 
 function teamFromName(raw: string): FixtureTeam {
   const slug = slugForName(raw);
@@ -143,6 +163,35 @@ function splitTitle(
   return { prefix: prefixes.join(' '), teams: [home, away] };
 }
 
+/** "English Premier League Liverpool vs Coventry City" -> teams and league. */
+function parseEventTitle(
+  title: string
+): { competition: CompetitionId; home: string; away: string } | null {
+  const match = title.match(EVENT_PREFIX);
+  if (!match) return null;
+  const competition = competitionOf(match[1]);
+  if (!competition) return null;
+  const rest = title.slice(match[0].length).trim();
+  if (!rest) return null;
+  const parts = rest.split(EVENT_SEPARATOR);
+  if (parts.length !== 2) return null;
+  const home = cleanTeamName(parts[0]);
+  const away = cleanTeamName(parts[1]);
+  if (!home || !away) return null;
+  if (
+    [home, away].some(
+      (team) =>
+        team.length > 28 ||
+        team.split(' ').length > 4 ||
+        WOMENS_TEAM.test(team) ||
+        /[:;]/.test(team)
+    )
+  ) {
+    return null;
+  }
+  return { competition, home, away };
+}
+
 /** The fixture a guide programme is, or null when it is not one of ours. */
 export function parseFixture(p: BaseItemDto): ParsedFixture | null {
   const title = (p.Name ?? '').replace(/\s+/g, ' ').trim();
@@ -151,9 +200,23 @@ export function parseFixture(p: BaseItemDto): ParsedFixture | null {
   const end = Date.parse(p.EndDate ?? '');
   if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
   if (end - start < MIN_MATCH_MS) return null;
-  if (!LIVE.test(title)) return null;
   if (NOT_A_MATCH.test(title) || OLD_MATCH.test(title)) return null;
   if (WOMENS_WORDS.test(`${title} ${p.Overview ?? ''}`)) return null;
+
+  // Event channels (MonoMAX and the UCL feeds) list the league by name with no
+  // "Live" word in the title.
+  const event = parseEventTitle(title);
+  if (event) {
+    return {
+      competition: event.competition,
+      home: teamFromName(event.home),
+      away: teamFromName(event.away),
+      start,
+      end,
+    };
+  }
+
+  if (!LIVE.test(title)) return null;
 
   const split = splitTitle(title);
   if (!split) return null;
@@ -242,16 +305,18 @@ export function buildFixtures(
     }
   }
   const fixtures = [...byKey.values()];
-  for (const fixture of fixtures) {
-    fixture.channels.sort(
-      (a, b) =>
-        b.tier - a.tier ||
-        b.rank - a.rank ||
-        byChannelNumber(a.channel, b.channel)
-    );
-  }
+  for (const fixture of fixtures) sortChannels(fixture.channels);
   fixtures.sort((a, b) => a.start - b.start);
   return fixtures;
+}
+
+function sortChannels(channels: FixtureChannel[]): void {
+  channels.sort(
+    (a, b) =>
+      b.tier - a.tier ||
+      b.rank - a.rank ||
+      byChannelNumber(a.channel, b.channel)
+  );
 }
 
 /**
@@ -283,4 +348,74 @@ export function copiesOf(fixture: Fixture): {
   const best = distinct[0];
   if (!best) return { primary: undefined, count: 0, label: '' };
   return { primary: best.channel, count: distinct.length, label: best.base };
+}
+
+/** How long a match runs for the live indicator once its kickoff is known. */
+const SNAP_WINDOW_MS = 115 * 60_000;
+
+/** Two copies of the same match more than this apart are not the same match. */
+const SNAP_MAX_SHIFT_MS = 12 * 60 * 60_000;
+
+/**
+ * Gives each fixture the league schedule's real kickoff when one matches by
+ * competition and teams, and folds fixtures that become duplicates into one
+ * with every channel. Event channels (MonoMAX) list a block time rather than
+ * the kickoff, so without this their tiles show the wrong time.
+ */
+export function snapFixturesToOfficial(
+  fixtures: Fixture[],
+  official: OfficialFixture[]
+): Fixture[] {
+  if (official.length === 0) return fixtures;
+  const byPair = new Map<string, number[]>();
+  for (const entry of official) {
+    const key = `${entry.competition}|${entry.homeKey}|${entry.awayKey}`;
+    const list = byPair.get(key) ?? [];
+    list.push(entry.kickoff);
+    byPair.set(key, list);
+  }
+  const out = new Map<string, Fixture>();
+  for (const fixture of fixtures) {
+    let start = fixture.start;
+    let end = fixture.end;
+    const kickoffs = byPair.get(
+      `${fixture.competition}|${fixture.home.key}|${fixture.away.key}`
+    );
+    if (kickoffs && kickoffs.length > 0) {
+      let best: number | null = null;
+      for (const kickoff of kickoffs) {
+        if (
+          Math.abs(kickoff - fixture.start) <= SNAP_MAX_SHIFT_MS &&
+          (best === null ||
+            Math.abs(kickoff - fixture.start) <
+              Math.abs(best - fixture.start))
+        ) {
+          best = kickoff;
+        }
+      }
+      if (best !== null) {
+        start = best;
+        end = best + SNAP_WINDOW_MS;
+      }
+    }
+    const key = fixtureKey({
+      competition: fixture.competition,
+      home: fixture.home,
+      away: fixture.away,
+      start,
+      end,
+    });
+    const existing = out.get(key);
+    if (existing) {
+      for (const copy of fixture.channels) {
+        if (!existing.channels.some((c) => c.channel.Id === copy.channel.Id)) {
+          existing.channels.push(copy);
+        }
+      }
+      sortChannels(existing.channels);
+    } else {
+      out.set(key, { ...fixture, key, start, end });
+    }
+  }
+  return [...out.values()].sort((a, b) => a.start - b.start);
 }

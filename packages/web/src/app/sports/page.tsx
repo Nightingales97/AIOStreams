@@ -18,12 +18,14 @@ import {
   channelsOf,
   COMPETITIONS,
   copiesOf,
+  snapFixturesToOfficial,
   SPORTS_GROUPS,
   type Fixture,
   type FixtureTeam,
 } from '@/features/sports/fixtures';
 import { CREST_URLS } from '@/features/sports/crests';
 import { useFavourites } from '@/features/sports/favourites';
+import { fetchOfficialFixtures } from '@/features/sports/results';
 import { SportsResultsView } from '@/features/sports/results-view';
 import { SportsTableView } from '@/features/sports/table-view';
 import { cn } from '@aiostreams/ui/core/styling';
@@ -435,10 +437,19 @@ function SportsFixtures() {
   const from = startOfDay(now);
   const to = from + HORIZON_DAYS * DAY_MS;
   const programmes = useSportsProgrammes(ids, from, to);
+  const official = useQuery({
+    queryKey: ['sports-official-fixtures'],
+    queryFn: fetchOfficialFixtures,
+    staleTime: 10 * 60_000,
+  });
 
-  const fixtures = React.useMemo(
+  const rawFixtures = React.useMemo(
     () => buildFixtures(programmes.data ?? new Map(), byId),
     [programmes.data, byId]
+  );
+  const fixtures = React.useMemo(
+    () => snapFixturesToOfficial(rawFixtures, official.data ?? []),
+    [rawFixtures, official.data]
   );
   const favourites = useFavourites();
   const mine = (fixture: Fixture) =>
