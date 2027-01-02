@@ -1358,6 +1358,10 @@ msgstr "Kompatibilnost"
 msgid "Composer"
 msgstr "Skladatelj"
 
+#: src/features/sports/table-view.tsx
+msgid "Conference League"
+msgstr ""
+
 #: src/app/settings/account.tsx
 msgid "Configuration"
 msgstr "Konfiguracija"
@@ -2106,6 +2110,10 @@ msgstr "Epizode koje se još nisu emitirale imaju posebnu oznaku. Aplikacija tra
 #: src/lib/input/keys.ts
 msgid "Esc"
 msgstr "Esc"
+
+#: src/features/sports/table-view.tsx
+msgid "Europa League"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 msgid "Evens out loud and quiet scenes, for listening at a low volume. Not for sound passed through."
@@ -4646,6 +4654,10 @@ msgstr "Datum izlaska"
 #: src/app/item/_components/details.tsx
 msgid "Released"
 msgstr "Objavljeno"
+
+#: src/features/sports/table-view.tsx
+msgid "Relegation"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 #: src/app/settings/subtitles.tsx

@@ -27,6 +27,39 @@ const formClass: Record<string, string> = {
 
 const liveMinute = (minute: string) => (/^\d+$/.test(minute) ? `${minute}'` : minute);
 
+type Zone = 'ucl' | 'uel' | 'uecl' | 'relegation';
+
+/** Table zones: top four CL, fifth Europa, sixth Conference, bottom three down. */
+function zoneFor(league: 'pl' | 'ucl', index: number, total: number): Zone | null {
+  if (league !== 'pl' || total < 10) return null;
+  if (index < 4) return 'ucl';
+  if (index === 4) return 'uel';
+  if (index === 5) return 'uecl';
+  if (index >= total - 3) return 'relegation';
+  return null;
+}
+
+const ZONE_ROW: Record<Zone, string> = {
+  ucl: 'bg-sky-500/5',
+  uel: 'bg-amber-500/5',
+  uecl: 'bg-emerald-500/5',
+  relegation: 'bg-red-500/5',
+};
+
+const ZONE_BORDER: Record<Zone, string> = {
+  ucl: 'border-l-sky-400',
+  uel: 'border-l-amber-400',
+  uecl: 'border-l-emerald-400',
+  relegation: 'border-l-red-400',
+};
+
+const ZONE_DOT: Record<Zone, string> = {
+  ucl: 'bg-sky-400',
+  uel: 'bg-amber-400',
+  uecl: 'bg-emerald-400',
+  relegation: 'bg-red-400',
+};
+
 /** The Premier League and Champions League tables, swappable above the table. */
 export function SportsTableView() {
   const [league, setLeague] = React.useState<'pl' | 'ucl'>('pl');
@@ -141,17 +174,25 @@ export function SportsTableView() {
               {rows.map((row, index) => {
                 const mine = !!row.slug && favourites.includes(row.slug);
                 const crest = row.slug ? CREST_URLS[row.slug] : row.badge;
+                const zone = zoneFor(league, index, rows.length);
                 return (
                   <tr
                     key={row.key}
                     data-ui="table-row"
+                    data-zone={zone ?? undefined}
                     data-favourite={mine || undefined}
                     className={cn(
                       'border-t border-white/5',
+                      zone && ZONE_ROW[zone],
                       mine && 'bg-brand-500/10'
                     )}
                   >
-                    <td className="px-3 py-2 tabular-nums text-[--muted]">
+                    <td
+                      className={cn(
+                        'border-l-2 px-3 py-2 tabular-nums text-[--muted]',
+                        zone ? ZONE_BORDER[zone] : 'border-l-transparent'
+                      )}
+                    >
                       <span className="inline-flex items-center gap-1">
                         {index + 1}
                         {row.movement !== 0 && (
@@ -242,6 +283,28 @@ export function SportsTableView() {
               })}
             </tbody>
           </table>
+        </div>
+      )}
+      {league === 'pl' && rows.length > 0 && (
+        <div
+          data-ui="table-legend"
+          className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[--muted]"
+        >
+          {(
+            [
+              ['ucl', t`Champions League`],
+              ['uel', t`Europa League`],
+              ['uecl', t`Conference League`],
+              ['relegation', t`Relegation`],
+            ] as [Zone, string][]
+          ).map(([zone, label]) => (
+            <span key={zone} className="inline-flex items-center gap-1.5">
+              <span
+                className={cn('inline-block h-2 w-2 rounded-full', ZONE_DOT[zone])}
+              />
+              {label}
+            </span>
+          ))}
         </div>
       )}
       <p className="text-xs text-[--muted]">

@@ -1371,6 +1371,10 @@ msgstr "Kompatibilitet"
 msgid "Composer"
 msgstr "Komponist"
 
+#: src/features/sports/table-view.tsx
+msgid "Conference League"
+msgstr ""
+
 #: src/app/settings/account.tsx
 msgid "Configuration"
 msgstr "Konfigurasjon"
@@ -2123,6 +2127,10 @@ msgstr "Episoder som ikke er sendt ennå, vises som ikke sendt, spør før avspi
 #: src/lib/input/keys.ts
 msgid "Esc"
 msgstr "Esc"
+
+#: src/features/sports/table-view.tsx
+msgid "Europa League"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 msgid "Evens out loud and quiet scenes, for listening at a low volume. Not for sound passed through."
@@ -4684,6 +4692,10 @@ msgstr "Utgivelsesdato"
 #: src/app/item/_components/details.tsx
 msgid "Released"
 msgstr "Utgitt"
+
+#: src/features/sports/table-view.tsx
+msgid "Relegation"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 #: src/app/settings/subtitles.tsx

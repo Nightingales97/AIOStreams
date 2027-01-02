@@ -1358,6 +1358,10 @@ msgstr "Compatibilità"
 msgid "Composer"
 msgstr "Compositore"
 
+#: src/features/sports/table-view.tsx
+msgid "Conference League"
+msgstr ""
+
 #: src/app/settings/account.tsx
 msgid "Configuration"
 msgstr "Configurazione"
@@ -2106,6 +2110,10 @@ msgstr "Gli episodi non ancora andati in onda vengono mostrati come “In arrivo
 #: src/lib/input/keys.ts
 msgid "Esc"
 msgstr "Esc"
+
+#: src/features/sports/table-view.tsx
+msgid "Europa League"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 msgid "Evens out loud and quiet scenes, for listening at a low volume. Not for sound passed through."
@@ -4640,6 +4648,10 @@ msgstr "Data di uscita"
 #: src/app/item/_components/details.tsx
 msgid "Released"
 msgstr "Rilasciato"
+
+#: src/features/sports/table-view.tsx
+msgid "Relegation"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 #: src/app/settings/subtitles.tsx

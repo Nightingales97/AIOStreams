@@ -1358,6 +1358,10 @@ msgstr "Keserasian"
 msgid "Composer"
 msgstr "Penggubah"
 
+#: src/features/sports/table-view.tsx
+msgid "Conference League"
+msgstr ""
+
 #: src/app/settings/account.tsx
 msgid "Configuration"
 msgstr "Konfigurasi"
@@ -2106,6 +2110,10 @@ msgstr "Episode yang belum disiarkan akan ditunjukkan sebagai belum disiarkan, m
 #: src/lib/input/keys.ts
 msgid "Esc"
 msgstr "Esc"
+
+#: src/features/sports/table-view.tsx
+msgid "Europa League"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 msgid "Evens out loud and quiet scenes, for listening at a low volume. Not for sound passed through."
@@ -4640,6 +4648,10 @@ msgstr "Tarikh keluaran"
 #: src/app/item/_components/details.tsx
 msgid "Released"
 msgstr "Dikeluarkan"
+
+#: src/features/sports/table-view.tsx
+msgid "Relegation"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 #: src/app/settings/subtitles.tsx

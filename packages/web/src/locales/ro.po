@@ -1374,6 +1374,10 @@ msgstr "Compatibilitate"
 msgid "Composer"
 msgstr "Compozitor"
 
+#: src/features/sports/table-view.tsx
+msgid "Conference League"
+msgstr ""
+
 #: src/app/settings/account.tsx
 msgid "Configuration"
 msgstr "Configurație"
@@ -2127,6 +2131,10 @@ msgstr "Episoadele care nu au fost difuzate încă sunt marcate ca nelansate. Î
 #: src/lib/input/keys.ts
 msgid "Esc"
 msgstr "Esc"
+
+#: src/features/sports/table-view.tsx
+msgid "Europa League"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 msgid "Evens out loud and quiet scenes, for listening at a low volume. Not for sound passed through."
@@ -4699,6 +4707,10 @@ msgstr "Data lansării"
 #: src/app/item/_components/details.tsx
 msgid "Released"
 msgstr "Lansat"
+
+#: src/features/sports/table-view.tsx
+msgid "Relegation"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 #: src/app/settings/subtitles.tsx
